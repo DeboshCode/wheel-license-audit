@@ -19,12 +19,14 @@ class AuditTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.wheelhouse = Path(directory.name)
 
-    def wheel(self, name, version, tag, expression=None):
+    def wheel(self, name, version, tag, expression=None, classifiers=()):
         path = self.wheelhouse / f"{name}-{version}-{tag}.whl"
         with ZipFile(path, "w") as archive:
             headers = f"Metadata-Version: 2.4\nName: {name}\nVersion: {version}\n"
             if expression:
                 headers += f"License-Expression: {expression}\n"
+            for value in classifiers:
+                headers += f"Classifier: {value}\n"
             archive.writestr(f"{name}-{version}.dist-info/METADATA", headers + "\n")
 
     def test_audits_each_artifact_and_preserves_input(self):
@@ -57,6 +59,23 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(len(result[0]["artifacts"]), 3)
         self.assertEqual(json.dumps(bom), original)
         self.assertEqual(audit(bom, self.wheelhouse)["components"], result)
+
+    def test_license_classifiers_preserve_source_without_inferring_expression(self):
+        licenses = ["License :: OSI Approved :: BSD License", "License :: Other/Proprietary License"]
+        classifiers = ["Programming Language :: Python"] + licenses
+        self.wheel("legacy", "1", "any", classifiers=classifiers)
+        self.wheel("modern", "1", "any", expression="MIT", classifiers=classifiers)
+        self.wheel("empty", "1", "any", classifiers=classifiers[:1])
+        bom = {"bomFormat": "CycloneDX", "components": [
+            {"purl": f"pkg:pypi/{name}@1"} for name in ("legacy", "modern", "empty")
+        ]}
+        legacy, modern, empty = audit(bom, self.wheelhouse)["components"]
+        self.assertEqual(legacy["status"], "undeclared")
+        self.assertIsNone(legacy["artifacts"][0]["license_expression"])
+        self.assertEqual(legacy["artifacts"][0]["license_classifiers"], licenses)
+        self.assertEqual(modern["artifacts"][0]["license_expression"], "MIT")
+        self.assertNotIn("license_classifiers", modern["artifacts"][0])
+        self.assertNotIn("license_classifiers", empty["artifacts"][0])
 
     def test_cli_writes_json_and_reports_invalid_wheel(self):
         self.wheel("demo", "1", "any", "MIT")
