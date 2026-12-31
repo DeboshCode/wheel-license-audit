@@ -20,7 +20,7 @@ The report goes to stdout. The tool reads top-level PyPI components with version
 | `undeclared` | Matching wheels omit the expression |
 | `missing-wheel` | No local wheel matches the component identity |
 
-Reported expressions are package metadata declarations. The tool does not infer a license from classifiers, evaluate license obligations, or verify that the local wheel came from the SBOM's original build. Differences between declaration strings are surfaced for review, even if they might be semantically equivalent. Unversioned and non-PyPI components are skipped. Invalid input returns exit code 2.
+When an expression is absent, v0.2.0 also reports verbatim license classifiers in an optional artifact field, `license_classifiers`. The component status still reflects expression coverage. Reported expressions are package metadata declarations. The tool does not infer a license from classifiers, evaluate license obligations, or verify that the local wheel came from the SBOM's original build. Differences between declaration strings are surfaced for review, even if they might be semantically equivalent. Unversioned and non-PyPI components are skipped. Invalid input returns exit code 2.
 
 ## Why this exists
 
