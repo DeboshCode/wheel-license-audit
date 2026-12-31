@@ -12,7 +12,7 @@ from urllib.parse import unquote
 from zipfile import BadZipFile, ZipFile
 
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 MAX_METADATA_BYTES = 2 * 1024 * 1024
 PYPI_PURL = re.compile(r"pkg:pypi/([^/@?#]+)@([^/?#]+)(?:\?[^#]*)?$")
 
@@ -42,10 +42,18 @@ def wheel_metadata(path):
     if not name or not version:
         raise ValueError(f"{path.name}: missing Name or Version in METADATA")
     expression = str(metadata.get("License-Expression", "")).strip() or None
-    return (canonical_name(name), version), {
+    record = {
         "wheel": path.name,
         "license_expression": expression,
     }
+    if not expression:
+        classifiers = [
+            str(value) for value in metadata.get_all("Classifier", [])
+            if str(value).startswith("License ::")
+        ]
+        if classifiers:
+            record["license_classifiers"] = classifiers
+    return (canonical_name(name), version), record
 
 
 def audit(bom, wheelhouse):
