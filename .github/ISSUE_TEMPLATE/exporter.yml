@@ -1,0 +1,27 @@
+name: Exporter compatibility
+description: Report a mismatch between a CycloneDX export and a local wheel.
+body:
+  - type: markdown
+    attributes:
+      value: Use public packages or synthetic data. Omit private inventories, credentials and internal URLs.
+  - type: input
+    id: versions
+    attributes:
+      label: Exporter, CycloneDX version and audit version
+      placeholder: uv 0.14.0, CycloneDX 1.5, wheel-license-audit 0.6.0
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include the command, public wheel filename and a sanitized component if available.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+      description: Include the exit code and relevant status or error.
+    validations:
+      required: true

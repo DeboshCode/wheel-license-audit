@@ -4,6 +4,8 @@ Check Python wheel licenses offline, or fill missing license expressions in a Cy
 
 ## Add license expressions to a uv export
 
+[Walk through the three-wheel example on DEV](https://dev.to/deboshcode/why-only-one-of-three-verified-python-wheels-added-a-license-to-my-uv-sbom-7ea) to see why only one package gains a license expression.
+
 From a checkout in a virtual environment, with your exported BOM and its matching wheels available locally, run:
 
 ```sh
@@ -86,6 +88,10 @@ Only top-level components with versioned PyPI purls are in scope. Nested compone
 ## Why this exists
 
 A uv user requested license information in its CycloneDX export. Another CI user described syncing to a temporary environment and combining environment metadata with a separate uv export. Wheel License Audit covers the narrower case where a wheelhouse already exists and a human or CI step needs a separate report of declarations, conflicts, and coverage gaps. These are signals for the workflow. Adoption of this tool still needs validation. [uv request](https://github.com/astral-sh/uv/issues/21617) · [CI workaround](https://github.com/CycloneDX/cyclonedx-python/issues/1029)
+
+## Report an exporter compatibility problem
+
+If a wheel matches your inventory but the audit cannot verify it, [share a minimal example](https://github.com/DeboshCode/wheel-license-audit/issues/new?template=exporter.yml). Use a public package or synthetic data. Keep private SBOMs and internal registry URLs out of public issues.
 
 ## Tests
 
