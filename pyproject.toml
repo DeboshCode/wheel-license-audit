@@ -5,17 +5,32 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "wheel-license-audit"
 dynamic = ["version"]
-description = "Check Python wheel license declarations against a CycloneDX SBOM offline"
+description = "Inspect Python wheel license metadata offline and verify or enrich CycloneDX SBOMs"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 dependencies = []
+keywords = ["wheel", "license", "SPDX", "SBOM", "CycloneDX", "supply chain"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+]
 
 [project.optional-dependencies]
 enrich = ["packaging>=24.2"]
 
 [project.urls]
+Homepage = "https://github.com/DeboshCode/wheel-license-audit"
+Documentation = "https://github.com/DeboshCode/wheel-license-audit#readme"
 Source = "https://github.com/DeboshCode/wheel-license-audit"
+Issues = "https://github.com/DeboshCode/wheel-license-audit/issues"
+Changelog = "https://github.com/DeboshCode/wheel-license-audit/blob/main/CHANGELOG.md"
+Demo = "https://wheel-license-audit.fastglove1024.chatgpt.site"
 
 [project.scripts]
 wheel-license-audit = "wheel_license_audit:main"
