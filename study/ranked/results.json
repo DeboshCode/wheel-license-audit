@@ -1,0 +1,802 @@
+[
+  {
+    "rank": 1,
+    "project": "boto3",
+    "version": "1.45.11",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 2,
+    "project": "packaging",
+    "version": "26.4",
+    "expression": "Apache-2.0 OR BSD-2-Clause",
+    "metadata": "expression",
+    "seen_before": true
+  },
+  {
+    "rank": 3,
+    "project": "typing-extensions",
+    "version": "4.16.0",
+    "expression": "PSF-2.0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 4,
+    "project": "idna",
+    "version": "3.22",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": true
+  },
+  {
+    "rank": 5,
+    "project": "certifi",
+    "version": "2026.11.20",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": true
+  },
+  {
+    "rank": 6,
+    "project": "urllib3",
+    "version": "2.8.1",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": true
+  },
+  {
+    "rank": 7,
+    "project": "charset-normalizer",
+    "version": "3.5.3",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 8,
+    "project": "cryptography",
+    "version": "51.0.1",
+    "expression": "Apache-2.0 OR BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 9,
+    "project": "pyyaml",
+    "version": "6.0.5",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 10,
+    "project": "requests",
+    "version": "2.34.2",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": true
+  },
+  {
+    "rank": 11,
+    "project": "pluggy",
+    "version": "1.7.0",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": true
+  },
+  {
+    "rank": 12,
+    "project": "cffi",
+    "version": "2.1.1",
+    "expression": "MIT-0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 13,
+    "project": "pydantic",
+    "version": "2.14.4",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 14,
+    "project": "pygments",
+    "version": "2.21.1",
+    "expression": "BSD-2-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 15,
+    "project": "pycparser",
+    "version": "3.12",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 16,
+    "project": "pydantic-core",
+    "version": "2.50.5",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 17,
+    "project": "python-dateutil",
+    "version": "4.0.0",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 18,
+    "project": "anyio",
+    "version": "4.17.0",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 19,
+    "project": "annotated-types",
+    "version": "0.9.0",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 20,
+    "project": "click",
+    "version": "8.5.1",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": true
+  },
+  {
+    "rank": 21,
+    "project": "numpy",
+    "version": "2.6.0",
+    "expression": "BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 22,
+    "project": "typing-inspection",
+    "version": "0.4.5",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 23,
+    "project": "h11",
+    "version": "0.16.0",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 24,
+    "project": "setuptools",
+    "version": "84.2.1",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": true
+  },
+  {
+    "rank": 25,
+    "project": "pytest",
+    "version": "9.2.0",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": true
+  },
+  {
+    "rank": 26,
+    "project": "iniconfig",
+    "version": "2.3.1",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 27,
+    "project": "attrs",
+    "version": "26.2.0",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 28,
+    "project": "httpx",
+    "version": "0.29.0",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 29,
+    "project": "botocore",
+    "version": "1.45.11",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 30,
+    "project": "httpcore",
+    "version": "1.0.9",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 31,
+    "project": "six",
+    "version": "1.17.0",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 32,
+    "project": "opentelemetry-api",
+    "version": "1.46.2",
+    "expression": "Apache-2.0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 33,
+    "project": "python-dotenv",
+    "version": "1.2.5",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 34,
+    "project": "markupsafe",
+    "version": "3.0.4",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 35,
+    "project": "protobuf",
+    "version": "7.37.1",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 36,
+    "project": "starlette",
+    "version": "1.11.2",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 37,
+    "project": "uvicorn",
+    "version": "0.58.0",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 38,
+    "project": "pyjwt",
+    "version": "2.15.1",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 39,
+    "project": "tzdata",
+    "version": "2026.6",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 40,
+    "project": "rpds-py",
+    "version": "2026.12.2",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 41,
+    "project": "jsonschema",
+    "version": "4.26.0",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 42,
+    "project": "s3transfer",
+    "version": "0.19.5",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 43,
+    "project": "referencing",
+    "version": "0.37.0",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 44,
+    "project": "pillow",
+    "version": "13.0.0",
+    "expression": "MIT-CMU",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 45,
+    "project": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 46,
+    "project": "platformdirs",
+    "version": "4.16.0",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 47,
+    "project": "pandas",
+    "version": "3.1.2",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 48,
+    "project": "jinja2",
+    "version": "3.1.6",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 49,
+    "project": "markdown-it-py",
+    "version": "4.4.0",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 50,
+    "project": "pathspec",
+    "version": "1.1.1",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 51,
+    "project": "rich",
+    "version": "15.0.0",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 52,
+    "project": "filelock",
+    "version": "4.7.0",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": true
+  },
+  {
+    "rank": 53,
+    "project": "jmespath",
+    "version": "1.1.0",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 54,
+    "project": "mdurl",
+    "version": "0.1.2",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 55,
+    "project": "tomlkit",
+    "version": "0.15.3",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 56,
+    "project": "annotated-doc",
+    "version": "0.0.7",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 57,
+    "project": "websockets",
+    "version": "17.4",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 58,
+    "project": "pip",
+    "version": "26.3.1",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": true
+  },
+  {
+    "rank": 59,
+    "project": "python-multipart",
+    "version": "0.0.37",
+    "expression": "Apache-2.0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 60,
+    "project": "multidict",
+    "version": "7.3.0",
+    "expression": "Apache-2.0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 61,
+    "project": "fsspec",
+    "version": "2026.9.0",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 62,
+    "project": "pydantic-settings",
+    "version": "2.16.4",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 63,
+    "project": "aiohttp",
+    "version": "3.14.5",
+    "expression": "Apache-2.0 AND MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 64,
+    "project": "yarl",
+    "version": "1.25.1",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 65,
+    "project": "fastapi",
+    "version": "0.170.9",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 66,
+    "project": "httpx2",
+    "version": "2.18.4",
+    "expression": "BSD-3-Clause AND MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 67,
+    "project": "httpcore2",
+    "version": "2.18.4",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 68,
+    "project": "propcache",
+    "version": "0.5.4",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 69,
+    "project": "sniffio",
+    "version": "1.3.1",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 70,
+    "project": "truststore",
+    "version": "0.10.5",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 71,
+    "project": "frozenlist",
+    "version": "1.8.0",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 72,
+    "project": "tqdm",
+    "version": "4.70.2",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 73,
+    "project": "aiosignal",
+    "version": "1.4.0",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 74,
+    "project": "aiohappyeyeballs",
+    "version": "2.7.1",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 75,
+    "project": "wrapt",
+    "version": "2.5.2",
+    "expression": "BSD-2-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 76,
+    "project": "googleapis-common-protos",
+    "version": "1.76.0",
+    "expression": "Apache-2.0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 77,
+    "project": "ruff",
+    "version": "0.17.8",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 78,
+    "project": "pyasn1",
+    "version": "0.6.5",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 79,
+    "project": "jiter",
+    "version": "0.21.0",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 80,
+    "project": "aiobotocore",
+    "version": "3.11.0",
+    "expression": "Apache-2.0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 81,
+    "project": "sqlalchemy",
+    "version": "2.1.10",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 82,
+    "project": "scipy",
+    "version": "1.18.1",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 83,
+    "project": "trove-classifiers",
+    "version": "2026.9.21.13",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 84,
+    "project": "lxml",
+    "version": "6.2.1",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 85,
+    "project": "sse-starlette",
+    "version": "5.0.1",
+    "expression": "BSD-3-Clause",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 86,
+    "project": "pyparsing",
+    "version": "3.3.4",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 87,
+    "project": "regex",
+    "version": "2026.12.32",
+    "expression": "Apache-2.0 AND CNRI-Python",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 88,
+    "project": "watchfiles",
+    "version": "1.3.0",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 89,
+    "project": "greenlet",
+    "version": "3.5.6",
+    "expression": "MIT AND PSF-2.0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 90,
+    "project": "google-auth",
+    "version": "2.63.7",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 91,
+    "project": "pytz",
+    "version": "2026.6",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 92,
+    "project": "tenacity",
+    "version": "9.2.1",
+    "expression": "Apache-2.0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 93,
+    "project": "hatchling",
+    "version": "1.33.0",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": true
+  },
+  {
+    "rank": 94,
+    "project": "psutil",
+    "version": "7.2.2",
+    "expression": null,
+    "metadata": "legacy field, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 95,
+    "project": "mcp",
+    "version": "2.4.1",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 96,
+    "project": "openai",
+    "version": "3.77.0",
+    "expression": "Apache-2.0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 97,
+    "project": "soupsieve",
+    "version": "4.1.6",
+    "expression": "MIT",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 98,
+    "project": "pyasn1-modules",
+    "version": "0.4.2",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  },
+  {
+    "rank": 99,
+    "project": "pyarrow",
+    "version": "27.0.0",
+    "expression": "Apache-2.0",
+    "metadata": "expression",
+    "seen_before": false
+  },
+  {
+    "rank": 100,
+    "project": "openpyxl",
+    "version": "3.1.5",
+    "expression": null,
+    "metadata": "classifiers, no expression",
+    "seen_before": false
+  }
+]

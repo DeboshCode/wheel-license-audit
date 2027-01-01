@@ -1,0 +1,510 @@
+{
+  "source_url": "https://hugovk.dev/top-pypi-packages/top-pypi-packages-30-days.min.json",
+  "source_last_update": "2027-01-01 06:45:34",
+  "source_provider": "ClickHouse",
+  "source_sha256": "98233893e854af521e8a202af954afc6be8bd89fe03f8ebc9e98d3c482824174",
+  "retrieved_utc": "2027-01-01T10:26:00+00:00",
+  "window_days": 30,
+  "rows": [
+    {
+      "rank": 1,
+      "name": "boto3",
+      "downloads": 2490985250
+    },
+    {
+      "rank": 2,
+      "name": "packaging",
+      "downloads": 2288863677
+    },
+    {
+      "rank": 3,
+      "name": "typing-extensions",
+      "downloads": 2017238259
+    },
+    {
+      "rank": 4,
+      "name": "idna",
+      "downloads": 1979528062
+    },
+    {
+      "rank": 5,
+      "name": "certifi",
+      "downloads": 1866975982
+    },
+    {
+      "rank": 6,
+      "name": "urllib3",
+      "downloads": 1723262264
+    },
+    {
+      "rank": 7,
+      "name": "charset-normalizer",
+      "downloads": 1668630419
+    },
+    {
+      "rank": 8,
+      "name": "cryptography",
+      "downloads": 1589100651
+    },
+    {
+      "rank": 9,
+      "name": "pyyaml",
+      "downloads": 1574659309
+    },
+    {
+      "rank": 10,
+      "name": "requests",
+      "downloads": 1540060422
+    },
+    {
+      "rank": 11,
+      "name": "pluggy",
+      "downloads": 1451709336
+    },
+    {
+      "rank": 12,
+      "name": "cffi",
+      "downloads": 1415941708
+    },
+    {
+      "rank": 13,
+      "name": "pydantic",
+      "downloads": 1382699968
+    },
+    {
+      "rank": 14,
+      "name": "pygments",
+      "downloads": 1379186305
+    },
+    {
+      "rank": 15,
+      "name": "pycparser",
+      "downloads": 1377407680
+    },
+    {
+      "rank": 16,
+      "name": "pydantic-core",
+      "downloads": 1359913671
+    },
+    {
+      "rank": 17,
+      "name": "python-dateutil",
+      "downloads": 1304814137
+    },
+    {
+      "rank": 18,
+      "name": "anyio",
+      "downloads": 1267695360
+    },
+    {
+      "rank": 19,
+      "name": "annotated-types",
+      "downloads": 1245966196
+    },
+    {
+      "rank": 20,
+      "name": "click",
+      "downloads": 1244789258
+    },
+    {
+      "rank": 21,
+      "name": "numpy",
+      "downloads": 1238891663
+    },
+    {
+      "rank": 22,
+      "name": "typing-inspection",
+      "downloads": 1231778601
+    },
+    {
+      "rank": 23,
+      "name": "h11",
+      "downloads": 1168976219
+    },
+    {
+      "rank": 24,
+      "name": "setuptools",
+      "downloads": 1135892441
+    },
+    {
+      "rank": 25,
+      "name": "pytest",
+      "downloads": 1120275277
+    },
+    {
+      "rank": 26,
+      "name": "iniconfig",
+      "downloads": 1100281041
+    },
+    {
+      "rank": 27,
+      "name": "attrs",
+      "downloads": 1091458121
+    },
+    {
+      "rank": 28,
+      "name": "httpx",
+      "downloads": 1013508268
+    },
+    {
+      "rank": 29,
+      "name": "botocore",
+      "downloads": 981326808
+    },
+    {
+      "rank": 30,
+      "name": "httpcore",
+      "downloads": 964870372
+    },
+    {
+      "rank": 31,
+      "name": "six",
+      "downloads": 926945678
+    },
+    {
+      "rank": 32,
+      "name": "opentelemetry-api",
+      "downloads": 902119758
+    },
+    {
+      "rank": 33,
+      "name": "python-dotenv",
+      "downloads": 899329562
+    },
+    {
+      "rank": 34,
+      "name": "markupsafe",
+      "downloads": 891852619
+    },
+    {
+      "rank": 35,
+      "name": "protobuf",
+      "downloads": 877225220
+    },
+    {
+      "rank": 36,
+      "name": "starlette",
+      "downloads": 867825054
+    },
+    {
+      "rank": 37,
+      "name": "uvicorn",
+      "downloads": 857586994
+    },
+    {
+      "rank": 38,
+      "name": "pyjwt",
+      "downloads": 851418299
+    },
+    {
+      "rank": 39,
+      "name": "tzdata",
+      "downloads": 849902178
+    },
+    {
+      "rank": 40,
+      "name": "rpds-py",
+      "downloads": 847462743
+    },
+    {
+      "rank": 41,
+      "name": "jsonschema",
+      "downloads": 827437413
+    },
+    {
+      "rank": 42,
+      "name": "s3transfer",
+      "downloads": 826158909
+    },
+    {
+      "rank": 43,
+      "name": "referencing",
+      "downloads": 796110351
+    },
+    {
+      "rank": 44,
+      "name": "pillow",
+      "downloads": 793275157
+    },
+    {
+      "rank": 45,
+      "name": "jsonschema-specifications",
+      "downloads": 792286491
+    },
+    {
+      "rank": 46,
+      "name": "platformdirs",
+      "downloads": 784019377
+    },
+    {
+      "rank": 47,
+      "name": "pandas",
+      "downloads": 774479102
+    },
+    {
+      "rank": 48,
+      "name": "jinja2",
+      "downloads": 735647340
+    },
+    {
+      "rank": 49,
+      "name": "markdown-it-py",
+      "downloads": 731907540
+    },
+    {
+      "rank": 50,
+      "name": "pathspec",
+      "downloads": 692256090
+    },
+    {
+      "rank": 51,
+      "name": "rich",
+      "downloads": 687507258
+    },
+    {
+      "rank": 52,
+      "name": "filelock",
+      "downloads": 687262787
+    },
+    {
+      "rank": 53,
+      "name": "jmespath",
+      "downloads": 685357144
+    },
+    {
+      "rank": 54,
+      "name": "mdurl",
+      "downloads": 684498843
+    },
+    {
+      "rank": 55,
+      "name": "tomlkit",
+      "downloads": 674333402
+    },
+    {
+      "rank": 56,
+      "name": "annotated-doc",
+      "downloads": 644177097
+    },
+    {
+      "rank": 57,
+      "name": "websockets",
+      "downloads": 643206010
+    },
+    {
+      "rank": 58,
+      "name": "pip",
+      "downloads": 641191281
+    },
+    {
+      "rank": 59,
+      "name": "python-multipart",
+      "downloads": 640118485
+    },
+    {
+      "rank": 60,
+      "name": "multidict",
+      "downloads": 640052762
+    },
+    {
+      "rank": 61,
+      "name": "fsspec",
+      "downloads": 624518010
+    },
+    {
+      "rank": 62,
+      "name": "pydantic-settings",
+      "downloads": 617601015
+    },
+    {
+      "rank": 63,
+      "name": "aiohttp",
+      "downloads": 614619050
+    },
+    {
+      "rank": 64,
+      "name": "yarl",
+      "downloads": 613609542
+    },
+    {
+      "rank": 65,
+      "name": "fastapi",
+      "downloads": 612969440
+    },
+    {
+      "rank": 66,
+      "name": "httpx2",
+      "downloads": 606122189
+    },
+    {
+      "rank": 67,
+      "name": "httpcore2",
+      "downloads": 605242752
+    },
+    {
+      "rank": 68,
+      "name": "propcache",
+      "downloads": 599421439
+    },
+    {
+      "rank": 69,
+      "name": "sniffio",
+      "downloads": 591472139
+    },
+    {
+      "rank": 70,
+      "name": "truststore",
+      "downloads": 576752166
+    },
+    {
+      "rank": 71,
+      "name": "frozenlist",
+      "downloads": 573854749
+    },
+    {
+      "rank": 72,
+      "name": "tqdm",
+      "downloads": 567532958
+    },
+    {
+      "rank": 73,
+      "name": "aiosignal",
+      "downloads": 559875899
+    },
+    {
+      "rank": 74,
+      "name": "aiohappyeyeballs",
+      "downloads": 558607537
+    },
+    {
+      "rank": 75,
+      "name": "wrapt",
+      "downloads": 534140928
+    },
+    {
+      "rank": 76,
+      "name": "googleapis-common-protos",
+      "downloads": 526736139
+    },
+    {
+      "rank": 77,
+      "name": "ruff",
+      "downloads": 511078992
+    },
+    {
+      "rank": 78,
+      "name": "pyasn1",
+      "downloads": 507189709
+    },
+    {
+      "rank": 79,
+      "name": "jiter",
+      "downloads": 503953808
+    },
+    {
+      "rank": 80,
+      "name": "aiobotocore",
+      "downloads": 502320700
+    },
+    {
+      "rank": 81,
+      "name": "sqlalchemy",
+      "downloads": 495412112
+    },
+    {
+      "rank": 82,
+      "name": "scipy",
+      "downloads": 481514848
+    },
+    {
+      "rank": 83,
+      "name": "trove-classifiers",
+      "downloads": 475831139
+    },
+    {
+      "rank": 84,
+      "name": "lxml",
+      "downloads": 475201184
+    },
+    {
+      "rank": 85,
+      "name": "sse-starlette",
+      "downloads": 473370263
+    },
+    {
+      "rank": 86,
+      "name": "pyparsing",
+      "downloads": 472938362
+    },
+    {
+      "rank": 87,
+      "name": "regex",
+      "downloads": 472648810
+    },
+    {
+      "rank": 88,
+      "name": "watchfiles",
+      "downloads": 468616345
+    },
+    {
+      "rank": 89,
+      "name": "greenlet",
+      "downloads": 467338790
+    },
+    {
+      "rank": 90,
+      "name": "google-auth",
+      "downloads": 467020654
+    },
+    {
+      "rank": 91,
+      "name": "pytz",
+      "downloads": 462898044
+    },
+    {
+      "rank": 92,
+      "name": "tenacity",
+      "downloads": 459600360
+    },
+    {
+      "rank": 93,
+      "name": "hatchling",
+      "downloads": 450899494
+    },
+    {
+      "rank": 94,
+      "name": "psutil",
+      "downloads": 448538119
+    },
+    {
+      "rank": 95,
+      "name": "mcp",
+      "downloads": 448435568
+    },
+    {
+      "rank": 96,
+      "name": "openai",
+      "downloads": 442207638
+    },
+    {
+      "rank": 97,
+      "name": "soupsieve",
+      "downloads": 429968708
+    },
+    {
+      "rank": 98,
+      "name": "pyasn1-modules",
+      "downloads": 423049346
+    },
+    {
+      "rank": 99,
+      "name": "pyarrow",
+      "downloads": 418129920
+    },
+    {
+      "rank": 100,
+      "name": "openpyxl",
+      "downloads": 417823144
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+name: Reproduce ranked PyPI study
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'study/ranked/**'
+      - 'study/replay.py'
+      - 'study/current/manifest.json'
+      - 'study/pypi-sample.json'
+      - 'wheel_license_audit.py'
+      - '.github/workflows/coverage-study.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exporter and validator
+        run: python -m pip install -r study/ranked/tools.txt
+      - name: Replay pinned wheels and compare results
+        run: |
+          work="$(mktemp -d)"
+          python study/ranked/sample.py "$work"
+          cyclonedx-py requirements study/ranked/requirements.txt --sv 1.6 --output-reproducible -o "$work/export.json"
+          python study/ranked/verify.py "$work"
+          diff -u study/ranked/results.json "$work/results.json"
+          python study/ranked/render.py "$work/results.json" > "$work/RESULTS.md"
+          diff -u study/ranked/RESULTS.md "$work/RESULTS.md"
+          cp "$work/export.json" "$work/enriched.json" "$work/results.json" "$RUNNER_TEMP/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ranked-study
+          path: |
+            ${{ runner.temp }}/export.json
+            ${{ runner.temp }}/enriched.json
+            ${{ runner.temp }}/results.json
