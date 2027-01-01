@@ -2,7 +2,13 @@
 
 A dependency-free CLI that checks a CycloneDX JSON SBOM against a local wheelhouse. Use it when an SBOM lists Python dependencies but you need to see which license expressions the actual artifacts declare before installing them.
 
+## Using uv?
+
+[Run the three-package example](examples/uv/README.md) with a real uv 0.14.0 CycloneDX export. The CLI checks local wheels against the hashes embedded in distribution references, then reports their license metadata. GitHub Actions compares the output to the checked-in report.
+
 ## What the audit found
+
+In the [January 2027 follow-up](study/current/README.md), 24 of 29 wheels declared an expression. All five remaining wheels carried a legacy `License` header. Version 0.4.0 shows up to 256 characters of that header in `legacy_license` when an expression is missing, with `legacy_license_truncated` set to true if clipped. This field is free text and does not change the status.
 
 In a [paired study of Python tooling](study/RESULTS.md), 3 of 28 earlier wheels declared a license expression, compared with 20 of 28 later wheels. The same project can require different handling across releases.
 
@@ -38,7 +44,7 @@ From a checkout, run the script directly or install it in a virtual environment 
 python3 wheel_license_audit.py --require-sha256 bom.json ./wheelhouse > report.json
 ```
 
-Use a trusted SBOM with component-level SHA-256 hashes of wheel files. Each supported component needs at least one local wheel matching its name, version and one allowed digest. Only matching files appear in the report. Source archives and rebuilt wheels can have different hashes. Equality with a supplied digest does not establish provenance.
+Use a trusted SBOM with SHA-256 hashes of wheel files. Component SHA-256 values take precedence. When absent, the CLI accepts SHA-256 values on `distribution` references whose URL paths end in `.whl`. It never fetches these URLs. Each supported component needs at least one local wheel matching its name, version and one allowed digest. Only matching files appear in the report. Source archives and rebuilt wheels can have different hashes. Equality with a supplied digest does not establish provenance.
 
 - Exit 0 means every supported component matched in strict mode. License status can still be `undeclared`, `partial` or `conflicting`. Without the flag, a completed report exits 0 even with missing wheels.
 - Exit 1 in strict mode means no supported components, or at least one `missing-wheel`, `missing-sha256` or `sha256-mismatch`. The JSON report remains available.

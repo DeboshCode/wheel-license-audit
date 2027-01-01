@@ -1,0 +1,48 @@
+{
+  "components": [
+    {
+      "purl": "pkg:pypi/certifi@2025.11.12",
+      "bom_ref": "certifi-2@2025.11.12",
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "certifi-2025.11.12-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "97de8790030bbd5c2d96b7ec782fc2f7820ef8dba6db909ccf95449f2d062d4b",
+          "license_classifiers": [
+            "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+          ],
+          "legacy_license": "MPL-2.0"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/idna@3.11",
+      "bom_ref": "idna-3@3.11",
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "idna-3.11-py3-none-any.whl",
+          "license_expression": "BSD-3-Clause",
+          "sha256": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/packaging@25.0",
+      "bom_ref": "packaging-4@25.0",
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "packaging-25.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+          "license_classifiers": [
+            "License :: OSI Approved :: Apache Software License",
+            "License :: OSI Approved :: BSD License"
+          ]
+        }
+      ]
+    }
+  ]
+}

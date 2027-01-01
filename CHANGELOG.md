@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Read wheel distribution hashes in uv CycloneDX exports when component SHA-256 values are absent.
+- Surface a bounded legacy license preview when the expression is missing.
+- Add a real uv export regression check and a 29-project follow-up study.
+
 ## 0.3.0
 
 - Verify wheel bytes against component hashes with `--require-sha256` and report verification gaps separately from missing expressions.

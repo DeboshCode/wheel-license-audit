@@ -11,7 +11,8 @@
           "sha256": "3bb2b7a1f7b685f85b11fed1ef10f8a9148bceb49853e47a294a3dd963c1dd7d",
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -65,7 +66,8 @@
           "sha256": "1275f7a45be9464efc1173084eaa30f866fe2e47d389406136d332ed4967ec56",
           "license_classifiers": [
             "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
-          ]
+          ],
+          "legacy_license": "MPL-2.0"
         }
       ]
     },
@@ -80,7 +82,8 @@
           "sha256": "97de8790030bbd5c2d96b7ec782fc2f7820ef8dba6db909ccf95449f2d062d4b",
           "license_classifiers": [
             "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
-          ]
+          ],
+          "legacy_license": "MPL-2.0"
         }
       ]
     },
@@ -122,7 +125,8 @@
           "sha256": "fd34e7b3405f0cc7ab03d54a334c17a9e802897580d964bd8c2001f4b9fd488f",
           "license_classifiers": [
             "License :: OSI Approved :: Apache Software License"
-          ]
+          ],
+          "legacy_license": "Apache-2.0"
         }
       ]
     },
@@ -134,7 +138,8 @@
         {
           "wheel": "coverage-7.12.0-py3-none-any.whl",
           "license_expression": null,
-          "sha256": "159d50c0b12e060b15ed3d39f87ed43d4f7f7ad40b8a534f4dd331adbb51104a"
+          "sha256": "159d50c0b12e060b15ed3d39f87ed43d4f7f7ad40b8a534f4dd331adbb51104a",
+          "legacy_license": "Apache-2.0"
         }
       ]
     },
@@ -224,7 +229,8 @@
           "sha256": "c407e1c6c17b574584a66ae60e8e9a01235ecb6dc61d01559bb936577aaf5846",
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -293,7 +299,8 @@
           "sha256": "1d36f309a0a2a853e9bccb76bbef6bb118ba92fa92674d15604ca99adeb29eab",
           "license_classifiers": [
             "License :: OSI Approved :: Apache Software License"
-          ]
+          ],
+          "legacy_license": "Apache-2.0"
         }
       ]
     },
@@ -349,7 +356,8 @@
         {
           "wheel": "pdm-2.22.3-py3-none-any.whl",
           "license_expression": null,
-          "sha256": "e868f5ff46aa716b33aa69a10678447af681c26864b2992c4cb1f853a0f958cc"
+          "sha256": "e868f5ff46aa716b33aa69a10678447af681c26864b2992c4cb1f853a0f958cc",
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -376,7 +384,8 @@
           "sha256": "3790624780082365f47549d032f3770eeb2b1e8bd1f7b2e02dace1afa361b4ed",
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -403,7 +412,8 @@
           "sha256": "4c690e5fbae2f21e87843e89c26191f0d9454f362d8acdbd695716493ec8b3a9",
           "license_classifiers": [
             "License :: OSI Approved :: BSD License"
-          ]
+          ],
+          "legacy_license": "BSD"
         }
       ]
     },
@@ -418,7 +428,8 @@
           "sha256": "2fe16db727bbe5bf28765aeb581e792e61be51fc275545ef6725374ad720a1ce",
           "license_classifiers": [
             "License :: OSI Approved :: BSD License"
-          ]
+          ],
+          "legacy_license": "BSD"
         }
       ]
     },
@@ -433,7 +444,8 @@
           "sha256": "44e1ad92c8ca002de6377e165f3e0f1be63266ab4d554740532335b9d75ea669",
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -448,7 +460,8 @@
           "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -463,7 +476,8 @@
           "sha256": "eb780a8acbd6eec4bc95e8ba104058c5129ea5a44115fc9b1fc0a2235412734d",
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -490,7 +504,8 @@
           "sha256": "a3c7009536522cda4eb0fb3805c9dc935b5537f8727dd01efb9c15e51a17552b",
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -517,7 +532,8 @@
           "sha256": "efde913840816312445dc98787724647c65473daefe420785f885e8ed9a06878",
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -529,7 +545,8 @@
         {
           "wheel": "pre_commit-4.5.0-py2.py3-none-any.whl",
           "license_expression": null,
-          "sha256": "25e2ce09595174d9c97860a95609f9f852c0614ba602de3561e267547f2335e1"
+          "sha256": "25e2ce09595174d9c97860a95609f9f852c0614ba602de3561e267547f2335e1",
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -544,7 +561,8 @@
           "sha256": "50e16d954148559c9a74109af1eaf0c945ba2d8f30f0a3d3335edde19788b6f6",
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -571,7 +589,8 @@
           "sha256": "eee6f1b9e61008bd34975a4d5bab25801eb31898b032dd55addc93e96fcaaa35",
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -598,7 +617,8 @@
           "sha256": "70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6",
           "license_classifiers": [
             "License :: OSI Approved :: Apache Software License"
-          ]
+          ],
+          "legacy_license": "Apache-2.0"
         }
       ]
     },
@@ -613,7 +633,8 @@
           "sha256": "2462f94637a34fd532264295e186976db0f5d453d1cdd31473c85a6a161affb6",
           "license_classifiers": [
             "License :: OSI Approved :: Apache Software License"
-          ]
+          ],
+          "legacy_license": "Apache-2.0"
         }
       ]
     },
@@ -733,7 +754,8 @@
           "sha256": "23eae1b4516ecd610481eda647f3a7c09aea295055337331bb4e6892ecce47b0",
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },

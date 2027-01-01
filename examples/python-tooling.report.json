@@ -10,7 +10,8 @@
           "license_expression": null,
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "MIT"
         }
       ]
     },
@@ -24,7 +25,8 @@
           "license_expression": null,
           "license_classifiers": [
             "License :: OSI Approved :: MIT License"
-          ]
+          ],
+          "legacy_license": "UNKNOWN"
         }
       ]
     },

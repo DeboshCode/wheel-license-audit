@@ -9,12 +9,13 @@ from collections import defaultdict
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 from zipfile import BadZipFile, ZipFile
 
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 MAX_METADATA_BYTES = 2 * 1024 * 1024
+MAX_LEGACY_LICENSE_CHARS = 256
 PYPI_PURL = re.compile(r"pkg:pypi/([^/@?#]+)@([^/?#]+)(?:\?[^#]*)?$")
 SHA256_HEX = re.compile(r"[0-9a-fA-F]{64}")
 VERIFICATION_FAILURES = {"missing-wheel", "missing-sha256", "sha256-mismatch"}
@@ -63,20 +64,41 @@ def wheel_metadata(path, *, include_sha256=False):
         ]
         if classifiers:
             record["license_classifiers"] = classifiers
+        legacy_license = str(metadata.get("License", "")).strip()
+        if legacy_license:
+            record["legacy_license"] = legacy_license[:MAX_LEGACY_LICENSE_CHARS]
+            if len(legacy_license) > MAX_LEGACY_LICENSE_CHARS:
+                record["legacy_license_truncated"] = True
     return (canonical_name(name), version), record
 
 
-def component_sha256(component):
-    hashes = component.get("hashes", [])
+def sha256_digests(hashes, purl):
     if not isinstance(hashes, list) or any(not isinstance(item, dict) for item in hashes):
-        raise ValueError(f"{component['purl']}: expected hashes to be a list of objects")
+        raise ValueError(f"{purl}: expected hashes to be a list of objects")
     digests = set()
     for item in hashes:
         if item.get("alg") == "SHA-256":
             content = item.get("content")
             if not isinstance(content, str) or not SHA256_HEX.fullmatch(content):
-                raise ValueError(f"{component['purl']}: invalid SHA-256 digest")
+                raise ValueError(f"{purl}: invalid SHA-256 digest")
             digests.add(content.lower())
+    return digests
+
+
+def component_sha256(component):
+    purl = component["purl"]
+    digests = sha256_digests(component.get("hashes", []), purl)
+    if digests:
+        return digests
+
+    references = component.get("externalReferences", [])
+    if not isinstance(references, list) or any(not isinstance(item, dict) for item in references):
+        raise ValueError(f"{purl}: expected externalReferences to be a list of objects")
+    for reference in references:
+        url = reference.get("url")
+        if reference.get("type") == "distribution" and isinstance(url, str):
+            if unquote(urlsplit(url).path).lower().endswith(".whl"):
+                digests.update(sha256_digests(reference.get("hashes", []), purl))
     return digests
 
 

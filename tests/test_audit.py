@@ -20,12 +20,14 @@ class AuditTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.wheelhouse = Path(directory.name)
 
-    def wheel(self, name, version, tag, expression=None, classifiers=()):
+    def wheel(self, name, version, tag, expression=None, classifiers=(), legacy_license=None):
         path = self.wheelhouse / f"{name}-{version}-{tag}.whl"
         with ZipFile(path, "w") as archive:
             headers = f"Metadata-Version: 2.4\nName: {name}\nVersion: {version}\n"
             if expression:
                 headers += f"License-Expression: {expression}\n"
+            if legacy_license:
+                headers += f"License: {legacy_license}\n"
             for value in classifiers:
                 headers += f"Classifier: {value}\n"
             archive.writestr(f"{name}-{version}.dist-info/METADATA", headers + "\n")
@@ -94,6 +96,24 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
 
+    def test_legacy_license_is_bounded_and_keeps_status_undeclared(self):
+        long_text = "License text " * 25
+        self.wheel("legacy", "1", "any", legacy_license=long_text)
+        self.wheel("short", "1", "any", legacy_license="Public Domain")
+        self.wheel("modern", "1", "any", "MIT", legacy_license="Old field")
+        bom = {"bomFormat": "CycloneDX", "components": [
+            {"purl": f"pkg:pypi/{name}@1"} for name in ("legacy", "short", "modern")
+        ]}
+        legacy, short, modern = audit(bom, self.wheelhouse)["components"]
+        artifact = legacy["artifacts"][0]
+        self.assertEqual(legacy["status"], "undeclared")
+        self.assertIsNone(artifact["license_expression"])
+        self.assertEqual(artifact["legacy_license"], long_text[:256])
+        self.assertIs(artifact["legacy_license_truncated"], True)
+        self.assertEqual(short["artifacts"][0]["legacy_license"], "Public Domain")
+        self.assertNotIn("legacy_license_truncated", short["artifacts"][0])
+        self.assertNotIn("legacy_license", modern["artifacts"][0])
+
     def test_strict_verification_filters_same_identity_wheels(self):
         matching = self.wheel("demo_lib", "1", "any", "MIT")
         self.wheel("demo_lib", "1", "other", "BSD-3-Clause")
@@ -144,6 +164,26 @@ class AuditTest(unittest.TestCase):
                 else:
                     report = json.loads(result.stdout)
                     self.assertEqual([row["status"] for row in report["components"]], [status] if status else [])
+
+    def test_strict_fallback_to_wheel_distribution_reference(self):
+        wheel = self.wheel("demo", "1", "any", "MIT")
+        hashes = [{"alg": "SHA-256", "content": hashlib.sha256(wheel.read_bytes()).hexdigest()}]
+        base = {"purl": "pkg:pypi/demo@1"}
+        wheel_url = "https://example.test/download/demo-1-any.whl"
+        fallback = {"type": "distribution", "url": wheel_url + "?download=1", "hashes": hashes}
+        cases = [
+            ({"externalReferences": [fallback]}, "declared"),
+            ({"externalReferences": [fallback], "hashes": [{"alg": "SHA-512", "content": "0" * 128}]}, "declared"),
+            ({"externalReferences": [fallback], "hashes": [{"alg": "SHA-256", "content": "0" * 64}]}, "sha256-mismatch"),
+            ({"externalReferences": [{**fallback, "type": "website"}]}, "missing-sha256"),
+            ({"externalReferences": [{**fallback, "url": "https://example.test/download/demo.tar.gz"}]}, "missing-sha256"),
+            ({"externalReferences": [{**fallback, "url": "https://example.test/download?name=demo.whl"}]}, "missing-sha256"),
+        ]
+        for component, status in cases:
+            with self.subTest(component=component):
+                bom = {"bomFormat": "CycloneDX", "components": [{**base, **component}]}
+                report = audit(bom, self.wheelhouse, require_sha256=True)
+                self.assertEqual(report["components"][0]["status"], status)
 
 
 if __name__ == "__main__":
