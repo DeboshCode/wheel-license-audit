@@ -13,7 +13,7 @@ wheel-license-audit --enrich bom.json ./wheelhouse > enriched.json
 
 Use a new output path. Shell redirection truncates an existing file even when the command fails. Check the exit code before consuming the output.
 
-[Original uv export](examples/uv/bom.json) · [Enriched export](examples/uv/enriched.json) · [Reproduce the check](examples/uv/README.md)
+[Interactive before-and-after demo](https://wheel-license-audit.fastglove1024.chatgpt.site) · [Original uv export](examples/uv/bom.json) · [Enriched export](examples/uv/enriched.json) · [Reproduce the check](examples/uv/README.md)
 
 The writer accepts unsigned CycloneDX 1.5 and 1.6 JSON. It requires successful SHA-256 verification for every supported component. It adds a license only for an unambiguous, valid wheel expression on a component without `licenses` or `evidence`. It leaves classifiers and legacy text alone. The BOM version increases once if anything changes. A successful command can still leave gaps. Run the default audit to inspect coverage.
 
