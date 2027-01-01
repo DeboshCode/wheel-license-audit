@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- Add optional `--enrich` output for unsigned CycloneDX 1.5 and 1.6 JSON with hash verification and SPDX expression validation.
+- Check that the real uv example passes the CycloneDX schema and changes only the expected fields.
+
 ## 0.5.0
 
 - Run the CLI in GitHub Actions with SHA-256 verification enabled by default.

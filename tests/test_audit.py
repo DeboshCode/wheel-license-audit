@@ -185,6 +185,70 @@ class AuditTest(unittest.TestCase):
                 report = audit(bom, self.wheelhouse, require_sha256=True)
                 self.assertEqual(report["components"][0]["status"], status)
 
+    def run_enrich(self, bom):
+        source = self.wheelhouse / "input.cdx.json"
+        original = json.dumps(bom)
+        source.write_text(original, encoding="utf-8")
+        command = [sys.executable, str(SCRIPT), "--enrich", str(source), str(self.wheelhouse)]
+        result = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(source.read_text(encoding="utf-8"), original)
+        return result
+
+    def test_enrich_preserves_existing_data_and_only_adds_valid_declarations(self):
+        try:
+            import packaging.licenses
+        except ImportError:
+            self.skipTest("requires the optional enrichment dependency")
+
+        def component(name, expression=None, **extra):
+            artifact = self.wheel(name, "1", "any", expression, legacy_license="unparsed text")
+            return {
+                "type": "library", "name": name, "purl": f"pkg:pypi/{name}@1",
+                "hashes": [{"alg": "SHA-256", "content": hashlib.sha256(artifact.read_bytes()).hexdigest()}],
+                **extra,
+            }
+
+        supported = component("valid", "mit OR Apache-2.0")
+        components = [
+            {"type": "library", "name": "npm", "purl": "pkg:npm/npm@1"},
+            supported,
+            component("existing", "MIT", licenses=[{"license": {"name": "Original"}}]),
+            component("evidence", "MIT", evidence={"licenses": [{"license": {"id": "MIT"}}]}),
+            component("invalid", "Fabricated-License"),
+            component("legacy"),
+        ]
+        bom = {"bomFormat": "CycloneDX", "specVersion": "1.5", "version": 6,
+               "components": components, "dependencies": [{"ref": "keep-order", "dependsOn": []}]}
+        result = self.run_enrich(bom)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("skipping invalid License-Expression", result.stderr)
+        enriched = json.loads(result.stdout)
+        expected = list(components)
+        expected[1] = {**supported, "licenses": [{"expression": "MIT OR Apache-2.0"}]}
+        self.assertEqual(enriched, {**bom, "version": 7, "components": expected})
+        self.assertEqual(list(enriched), list(bom))
+        result = self.run_enrich(enriched)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), enriched)
+
+    def test_enrich_emits_nothing_on_invalid_boms_or_verification_errors(self):
+        self.wheel("demo", "1", "any", "MIT")
+        component = {"purl": "pkg:pypi/demo@1"}
+        bom = {"bomFormat": "CycloneDX", "specVersion": "1.6", "components": [component]}
+        cases = [
+            (bom, 1, "missing-sha256"),
+            ({**bom, "components": [{"purl": "pkg:npm/demo@1"}]}, 1, "no versioned PyPI"),
+            ({**bom, "specVersion": "1.4"}, 2, "specVersion"),
+            ({**bom, "signature": {}}, 2, "signed BOM"),
+            ({**bom, "components": [{**component, "signature": {}}]}, 2, "signed BOM"),
+        ]
+        for document, code, error in cases:
+            with self.subTest(document=document):
+                result = self.run_enrich(document)
+                self.assertEqual(result.returncode, code)
+                self.assertIn(error, result.stderr)
+                self.assertEqual(result.stdout, "")
+
 
 if __name__ == "__main__":
     unittest.main()

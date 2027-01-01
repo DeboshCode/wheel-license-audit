@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 from zipfile import BadZipFile, ZipFile
 
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 MAX_METADATA_BYTES = 2 * 1024 * 1024
 MAX_LEGACY_LICENSE_CHARS = 256
 PYPI_PURL = re.compile(r"pkg:pypi/([^/@?#]+)@([^/?#]+)(?:\?[^#]*)?$")
@@ -102,6 +102,10 @@ def component_sha256(component):
     return digests
 
 
+def pypi_purl_match(purl):
+    return PYPI_PURL.fullmatch(purl) if isinstance(purl, str) else None
+
+
 def audit(bom, wheelhouse, *, require_sha256=False):
     if not isinstance(bom, dict) or bom.get("bomFormat") != "CycloneDX":
         raise ValueError("expected a CycloneDX JSON SBOM")
@@ -117,7 +121,7 @@ def audit(bom, wheelhouse, *, require_sha256=False):
     results = []
     for component in components:
         purl = component.get("purl")
-        match = PYPI_PURL.fullmatch(purl) if isinstance(purl, str) else None
+        match = pypi_purl_match(purl)
         if not match:
             continue
         name, version = map(unquote, match.groups())
@@ -150,6 +154,54 @@ def audit(bom, wheelhouse, *, require_sha256=False):
     return {"components": results}
 
 
+def check_enrichment_input(bom):
+    if not isinstance(bom, dict) or bom.get("bomFormat") != "CycloneDX":
+        raise ValueError("expected a CycloneDX JSON SBOM")
+    if bom.get("specVersion") not in ("1.5", "1.6"):
+        raise ValueError("--enrich requires CycloneDX specVersion 1.5 or 1.6")
+    version = bom.get("version", 1)
+    if type(version) is not int or version < 1:
+        raise ValueError("--enrich requires a positive integer BOM version")
+
+    pending = [bom]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, dict):
+            if "signature" in item:
+                raise ValueError("--enrich refuses to modify a signed BOM")
+            pending.extend(item.values())
+        elif isinstance(item, list):
+            pending.extend(item)
+
+
+def enrich_bom(bom, report):
+    try:
+        from packaging.licenses import InvalidLicenseExpression, canonicalize_license_expression
+    except ImportError as error:
+        raise ValueError("--enrich requires packaging>=24.2 (install wheel-license-audit[enrich])") from error
+
+    rows = iter(report["components"])
+    components = []
+    changed = False
+    for component in bom["components"]:
+        if pypi_purl_match(component.get("purl")):
+            row = next(rows)
+            if row["status"] == "declared" and "licenses" not in component and "evidence" not in component:
+                expression = row["artifacts"][0]["license_expression"]
+                try:
+                    expression = canonicalize_license_expression(expression)
+                except InvalidLicenseExpression:
+                    print(f"wheel-license-audit: skipping invalid License-Expression for {row['purl']}", file=sys.stderr)
+                else:
+                    component = {**component, "licenses": [{"expression": expression}]}
+                    changed = True
+        components.append(component)
+
+    if changed:
+        return {**bom, "components": components, "version": bom.get("version", 1) + 1}
+    return bom
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", action="version", version=VERSION)
@@ -157,19 +209,37 @@ def main(argv=None):
         "--require-sha256", action="store_true",
         help="report only wheels whose SHA-256 matches the SBOM component",
     )
+    parser.add_argument(
+        "--enrich", action="store_true",
+        help="emit CycloneDX 1.5 or 1.6 JSON with validated wheel license expressions (requires strict SHA-256)",
+    )
     parser.add_argument("sbom", type=Path, help="CycloneDX JSON SBOM")
     parser.add_argument("wheelhouse", type=Path, help="directory with local .whl files")
     args = parser.parse_args(argv)
+    strict = args.require_sha256 or args.enrich
     try:
         if not args.wheelhouse.is_dir():
             raise ValueError(f"wheelhouse is not a directory: {args.wheelhouse}")
         with args.sbom.open(encoding="utf-8") as source:
-            report = audit(json.load(source), args.wheelhouse, require_sha256=args.require_sha256)
+            bom = json.load(source)
+        if args.enrich:
+            check_enrichment_input(bom)
+        report = audit(bom, args.wheelhouse, require_sha256=strict)
+        if args.enrich:
+            if not report["components"]:
+                print("wheel-license-audit: no versioned PyPI components to verify", file=sys.stderr)
+                return 1
+            failures = {row["status"] for row in report["components"]} & VERIFICATION_FAILURES
+            if failures:
+                details = ", ".join(sorted(failures))
+                print(f"wheel-license-audit: SHA-256 verification incomplete ({details})", file=sys.stderr)
+                return 1
+            report = enrich_bom(bom, report)
     except (OSError, ValueError, BadZipFile, RuntimeError) as error:
         print(f"wheel-license-audit: {error}", file=sys.stderr)
         return 2
     print(json.dumps(report, indent=2))
-    if args.require_sha256:
+    if args.require_sha256 and not args.enrich:
         if not report["components"]:
             print("wheel-license-audit: no versioned PyPI components to verify", file=sys.stderr)
             return 1

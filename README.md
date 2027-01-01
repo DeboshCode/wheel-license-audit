@@ -1,6 +1,23 @@
 # Wheel License Audit
 
-A dependency-free CLI that checks a CycloneDX JSON SBOM against a local wheelhouse. Use it when an SBOM lists Python dependencies but you need to see which license expressions the actual artifacts declare before installing them.
+Check Python wheel licenses offline, or fill missing license expressions in a CycloneDX JSON export from uv. The audit needs only Python. The optional writer uses `packaging` to validate and normalize SPDX expressions.
+
+## Add license expressions to a uv export
+
+From a checkout in a virtual environment, with your exported BOM and its matching wheels available locally, run:
+
+```sh
+python3 -m pip install '.[enrich]'
+wheel-license-audit --enrich bom.json ./wheelhouse > enriched.json
+```
+
+Use a new output path. Shell redirection truncates an existing file even when the command fails. Check the exit code before consuming the output.
+
+[Original uv export](examples/uv/bom.json) · [Enriched export](examples/uv/enriched.json) · [Reproduce the check](examples/uv/README.md)
+
+The writer accepts unsigned CycloneDX 1.5 and 1.6 JSON. It requires successful SHA-256 verification for every supported component. It adds a license only for an unambiguous, valid wheel expression on a component without `licenses` or `evidence`. It leaves classifiers and legacy text alone. The BOM version increases once if anything changes. A successful command can still leave gaps. Run the default audit to inspect coverage.
+
+Across the [original](study/RESULTS.md) and [follow-up](study/current/README.md) samples, the writer filled 23 of 57 and 24 of 29 entries respectively. Both outputs passed CycloneDX 1.5 schema validation. These are sample results, not estimates of PyPI coverage.
 
 ## Quick start
 
@@ -73,6 +90,7 @@ A uv user requested license information in its CycloneDX export. Another CI user
 ## Tests
 
 ```sh
+python3 -m pip install '.[enrich]'
 python3 -B -m unittest discover -s tests -v
 ```
 

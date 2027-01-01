@@ -22,3 +22,15 @@ diff -u examples/uv/report.json "$work/regenerated.json"
 ```
 
 For larger projects uv may include alternative releases for different Python versions. The audit checks all supported components, including those outside the current interpreter's environment. Supply a wheel for each release to verify the whole inventory.
+
+## Produce an enriched BOM
+
+Use the wheel directory from the first example. Install the optional writer and schema validator in a virtual environment.
+
+```sh
+python3 -m pip install '.[enrich]' 'cyclonedx-python-lib[validation]>=9,<12'
+wheel-license-audit --enrich examples/uv/bom.json "$work" > "$work/enriched.json"
+python3 examples/uv/check_enriched.py examples/uv/bom.json "$work/enriched.json"
+```
+
+The check compares the entire JSON structure with the original after allowing exactly two changes. The BOM version increases from 1 to 2, and idna gains a BSD-3-Clause expression. The other components retain their original metadata.

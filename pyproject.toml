@@ -11,6 +11,9 @@ requires-python = ">=3.9"
 license = "MIT"
 dependencies = []
 
+[project.optional-dependencies]
+enrich = ["packaging>=24.2"]
+
 [project.urls]
 Source = "https://github.com/DeboshCode/wheel-license-audit"
 

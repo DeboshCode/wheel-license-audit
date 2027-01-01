@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - run: python -m pip install 'packaging>=24.2'
       - run: python -B -m unittest discover -s tests -v
       - run: python -m pip install --no-deps .
       - run: wheel-license-audit --version
@@ -33,6 +34,11 @@ jobs:
           python -m pip download --only-binary=:all: --no-deps -d wheels certifi==2025.11.12 idna==3.11 packaging==25.0
           python wheel_license_audit.py --require-sha256 examples/uv/bom.json wheels > actual.json
           diff -u examples/uv/report.json actual.json
+      - name: Check enriched SBOM against the CycloneDX schema
+        run: |
+          python -m pip install '.[enrich]' 'cyclonedx-python-lib[validation]>=9,<12'
+          wheel-license-audit --enrich examples/uv/bom.json wheels > enriched.json
+          python examples/uv/check_enriched.py examples/uv/bom.json enriched.json
       - id: audit
         uses: ./
         with:
@@ -78,7 +84,7 @@ jobs:
           retention-days: 7
   release:
     needs: [test, uv-export, build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'DeboshCode/wheel-license-audit' && github.event.head_commit.message == 'Release v0.5.0'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'DeboshCode/wheel-license-audit' && github.event.head_commit.message == 'Release v0.6.0'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -91,7 +97,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS
-          gh release create v0.5.0 wheel_license_audit-0.5.0-py3-none-any.whl SHA256SUMS \
+          gh release create v0.6.0 wheel_license_audit-0.6.0-py3-none-any.whl SHA256SUMS \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Wheel License Audit 0.5.0" \
-            --notes "Run the offline audit as a GitHub Action or install the attached wheel with pip. The Action checks SHA-256 by default and exposes a JSON report. See the [workflow example](https://github.com/DeboshCode/wheel-license-audit/blob/$GITHUB_SHA/docs/action.md). Pin the Action to $GITHUB_SHA for reproducible builds."
+            --title "Wheel License Audit 0.6.0" \
+            --notes "Enrich CycloneDX exports with verified wheel declarations using the optional enrich extra. The Action checks SHA-256 by default and exposes a JSON report. See the [workflow example](https://github.com/DeboshCode/wheel-license-audit/blob/$GITHUB_SHA/docs/action.md). Pin the Action to $GITHUB_SHA for reproducible builds."
