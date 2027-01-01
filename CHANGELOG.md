@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1
+
+- Recognize SHA-256 values on implicit PyPI distribution references in cyclonedx-py requirements exports.
+- Check the enriched CycloneDX 1.6 example against its schema in CI alongside the existing uv example.
+
 ## 0.6.0
 
 - Add optional `--enrich` output for unsigned CycloneDX 1.5 and 1.6 JSON with hash verification and SPDX expression validation.

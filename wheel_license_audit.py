@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 from zipfile import BadZipFile, ZipFile
 
 
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 MAX_METADATA_BYTES = 2 * 1024 * 1024
 MAX_LEGACY_LICENSE_CHARS = 256
 PYPI_PURL = re.compile(r"pkg:pypi/([^/@?#]+)@([^/?#]+)(?:\?[^#]*)?$")
@@ -85,7 +85,7 @@ def sha256_digests(hashes, purl):
     return digests
 
 
-def component_sha256(component):
+def component_sha256(component, normalized_name):
     purl = component["purl"]
     digests = sha256_digests(component.get("hashes", []), purl)
     if digests:
@@ -94,11 +94,20 @@ def component_sha256(component):
     references = component.get("externalReferences", [])
     if not isinstance(references, list) or any(not isinstance(item, dict) for item in references):
         raise ValueError(f"{purl}: expected externalReferences to be a list of objects")
+    implicit_references = []
+    simple_url = None
+    if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", normalized_name):
+        simple_url = f"https://pypi.org/simple/{normalized_name}/"
     for reference in references:
         url = reference.get("url")
         if reference.get("type") == "distribution" and isinstance(url, str):
             if unquote(urlsplit(url).path).lower().endswith(".whl"):
                 digests.update(sha256_digests(reference.get("hashes", []), purl))
+            elif url == simple_url and reference.get("comment") == "implicit dist url":
+                implicit_references.append(reference)
+    if not digests:
+        for reference in implicit_references:
+            digests.update(sha256_digests(reference.get("hashes", []), purl))
     return digests
 
 
@@ -125,10 +134,11 @@ def audit(bom, wheelhouse, *, require_sha256=False):
         if not match:
             continue
         name, version = map(unquote, match.groups())
-        artifacts = wheels.get((canonical_name(name), version), [])
+        normalized_name = canonical_name(name)
+        artifacts = wheels.get((normalized_name, version), [])
         status = "missing-wheel" if not artifacts else None
         if require_sha256:
-            allowed = component_sha256(component)
+            allowed = component_sha256(component, normalized_name)
             if artifacts:
                 artifacts = [artifact for artifact in artifacts if artifact["sha256"] in allowed]
                 if not allowed:

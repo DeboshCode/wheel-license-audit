@@ -39,6 +39,8 @@ jobs:
           python -m pip install '.[enrich]' 'cyclonedx-python-lib[validation]>=9,<12'
           wheel-license-audit --enrich examples/uv/bom.json wheels > enriched.json
           python examples/uv/check_enriched.py examples/uv/bom.json enriched.json
+          wheel-license-audit --enrich examples/requirements/bom.json wheels > requirements-enriched.json
+          python examples/uv/check_enriched.py examples/requirements/bom.json requirements-enriched.json
       - id: audit
         uses: ./
         with:
@@ -84,7 +86,7 @@ jobs:
           retention-days: 7
   release:
     needs: [test, uv-export, build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'DeboshCode/wheel-license-audit' && github.event.head_commit.message == 'Release v0.6.0'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'DeboshCode/wheel-license-audit' && github.event.head_commit.message == 'Release v0.6.1'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -97,7 +99,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS
-          gh release create v0.6.0 wheel_license_audit-0.6.0-py3-none-any.whl SHA256SUMS \
+          gh release create v0.6.1 wheel_license_audit-0.6.1-py3-none-any.whl SHA256SUMS \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Wheel License Audit 0.6.0" \
-            --notes "Enrich CycloneDX exports with verified wheel declarations using the optional enrich extra. The Action checks SHA-256 by default and exposes a JSON report. See the [workflow example](https://github.com/DeboshCode/wheel-license-audit/blob/$GITHUB_SHA/docs/action.md). Pin the Action to $GITHUB_SHA for reproducible builds."
+            --title "Wheel License Audit 0.6.1" \
+            --notes "Verify hashes from cyclonedx-py requirements exports that use implicit PyPI distribution references. The Action checks SHA-256 by default and exposes a JSON report. See the [workflow example](https://github.com/DeboshCode/wheel-license-audit/blob/$GITHUB_SHA/docs/action.md). Pin the Action to $GITHUB_SHA for reproducible builds."

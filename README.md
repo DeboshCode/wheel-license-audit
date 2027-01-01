@@ -77,7 +77,7 @@ From a checkout, run the script directly or install it in a virtual environment 
 python3 wheel_license_audit.py --require-sha256 bom.json ./wheelhouse > report.json
 ```
 
-Use a trusted SBOM with SHA-256 hashes of wheel files. Component SHA-256 values take precedence. When absent, the CLI accepts SHA-256 values on `distribution` references whose URL paths end in `.whl`. It never fetches these URLs. Each supported component needs at least one local wheel matching its name, version and one allowed digest. Only matching files appear in the report. Source archives and rebuilt wheels can have different hashes. Equality with a supplied digest does not establish provenance.
+Use a trusted SBOM with SHA-256 hashes of wheel files. Component SHA-256 values take precedence. When absent, the CLI accepts SHA-256 values on `distribution` references whose URL paths end in `.whl`. If neither source supplies a SHA-256, the CLI also recognizes [implicit PyPI distribution references from cyclonedx-py](examples/requirements/README.md). It never fetches these URLs. Each supported component needs at least one local wheel matching its name, version and one allowed digest. Only matching files appear in the report. Source archives and rebuilt wheels can have different hashes. Equality with a supplied digest does not establish provenance.
 
 - Exit 0 means every supported component matched in strict mode. License status can still be `undeclared`, `partial` or `conflicting`. Without the flag, a completed report exits 0 even with missing wheels.
 - Exit 1 in strict mode means no supported components, or at least one `missing-wheel`, `missing-sha256` or `sha256-mismatch`. The JSON report remains available.

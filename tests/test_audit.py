@@ -185,6 +185,35 @@ class AuditTest(unittest.TestCase):
                 report = audit(bom, self.wheelhouse, require_sha256=True)
                 self.assertEqual(report["components"][0]["status"], status)
 
+    def test_strict_fallback_to_cyclonedx_py_requirements_hashes(self):
+        wheel = self.wheel("demo_lib", "1", "any", "MIT")
+        matching = [{"alg": "SHA-256", "content": hashlib.sha256(wheel.read_bytes()).hexdigest()}]
+        mismatch = [{"alg": "SHA-256", "content": "0" * 64}]
+        implicit = {
+            "type": "distribution", "url": "https://pypi.org/simple/demo-lib/",
+            "comment": "implicit dist url", "hashes": matching,
+        }
+        cases = [
+            ({"externalReferences": [implicit]}, "declared"),
+            ({"externalReferences": [{**implicit, "hashes": mismatch}]}, "sha256-mismatch"),
+            ({"externalReferences": [{**implicit, "comment": "Other source"}]}, "missing-sha256"),
+            ({"externalReferences": [{**implicit, "type": "website"}]}, "missing-sha256"),
+            ({"externalReferences": [{**implicit, "url": "https://pypi.org/simple/other/"}]}, "missing-sha256"),
+            ({"externalReferences": [{**implicit, "url": "https://example.test/simple/demo-lib/"}]}, "missing-sha256"),
+            ({"externalReferences": [{**implicit, "url": implicit["url"] + "?download=1"}]}, "missing-sha256"),
+            ({"hashes": mismatch, "externalReferences": [implicit]}, "sha256-mismatch"),
+            ({"externalReferences": [implicit, {
+                "type": "distribution", "url": "https://example.test/demo_lib-1-any.whl",
+                "hashes": mismatch,
+            }]}, "sha256-mismatch"),
+        ]
+        for fields, status in cases:
+            with self.subTest(fields=fields):
+                component = {"purl": "pkg:pypi/Demo_Lib@1", **fields}
+                bom = {"bomFormat": "CycloneDX", "components": [component]}
+                report = audit(bom, self.wheelhouse, require_sha256=True)
+                self.assertEqual(report["components"][0]["status"], status)
+
     def run_enrich(self, bom):
         source = self.wheelhouse / "input.cdx.json"
         original = json.dumps(bom)
