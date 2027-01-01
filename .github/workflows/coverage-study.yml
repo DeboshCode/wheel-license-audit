@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'browser/**'
       - 'study/ranked/**'
       - 'study/replay.py'
       - 'study/current/manifest.json'
@@ -23,6 +24,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Install exporter and validator
         run: python -m pip install -r study/ranked/tools.txt
       - name: Replay pinned wheels and compare results
@@ -31,6 +35,8 @@ jobs:
           python study/ranked/sample.py "$work"
           cyclonedx-py requirements study/ranked/requirements.txt --sv 1.6 --output-reproducible -o "$work/export.json"
           python study/ranked/verify.py "$work"
+          python wheel_license_audit.py --scan "$work/wheelhouse" > "$work/scan.json"
+          node browser/check.mjs "$work/wheelhouse" "$work/scan.json"
           diff -u study/ranked/results.json "$work/results.json"
           python study/ranked/render.py "$work/results.json" > "$work/RESULTS.md"
           diff -u study/ranked/RESULTS.md "$work/RESULTS.md"

@@ -2,6 +2,8 @@
 
 Read license declarations from Python wheels without installing them. Scan a folder on its own or match it against a CycloneDX inventory. The optional writer fills missing SPDX expressions in a separate SBOM.
 
+**[Inspect one wheel in your browser](https://wheel-license-audit.fastglove1024.chatgpt.site/#inspect)** · Pick a local `.whl` up to 64 MiB. Its contents stay on your device. [View the source or run it offline](browser/README.md).
+
 ## Try it without an SBOM
 
 [Download the standalone Python script](https://github.com/DeboshCode/wheel-license-audit/releases/download/v0.8.0/wheel_license_audit.py) and compare its SHA-256 with the [release checksums](https://github.com/DeboshCode/wheel-license-audit/releases/download/v0.8.0/SHA256SUMS). Use Python 3.9 or newer. No clone or package installation is required.

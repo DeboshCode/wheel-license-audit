@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inspect license metadata in a Python wheel directly in your browser and compare an original and enriched uv export.">
+<title>Check Python wheel licenses locally | Wheel License Audit</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1019;--panel:#101926;--code:#0b1420;--border:#29374a;--blue:#8eb8f9;--muted:#a9bad0;--ink:#edf4ff;--green:#88e8bc;--amber:#f0d091;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+a{color:var(--blue)}a:hover{color:#d8e8ff}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,pre:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+header{border-bottom:1px solid var(--border)}nav{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:12px}
+.brand{font:700 .88rem/1.4 var(--mono);letter-spacing:-.03em;color:var(--ink);text-decoration:none}.brand span{color:var(--green);margin-right:.45rem}
+.repo{font-size:.875rem;text-underline-offset:4px}
+.hero{background:radial-gradient(ellipse at 82% 0%,#152a45 0%,transparent 66%);border-bottom:1px solid var(--border);padding:58px 0 46px}
+.hero .wrap{display:grid;grid-template-columns:1.75fr 1fr;gap:50px;align-items:end}
+.context{font:600 .85rem/1.4 var(--mono);color:var(--green);margin:0 0 13px}.hero h1{font-size:clamp(2.4rem,5.6vw,4.7rem);line-height:1.02;letter-spacing:-.062em;margin:0;text-wrap:balance}.lead{max-width:52ch;color:var(--muted);font-size:1.05rem;margin:20px 0 0}
+.summary{margin:0;border-left:1px solid var(--border);padding-left:22px;display:grid;gap:12px}.summary div{display:grid;grid-template-columns:2.1rem 1fr;align-items:baseline;gap:10px}.summary dt{font:700 1.1rem var(--mono);color:var(--green)}.summary dd{margin:0;color:var(--muted);font-size:.92rem}
+main{padding:42px 0 50px}h2{font-size:clamp(1.48rem,3vw,2.1rem);line-height:1.2;letter-spacing:-.04em;margin:0 0 8px}p{margin:0}.sub{color:var(--muted);margin-bottom:20px}.demo{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--panel)}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:15px 16px;border-bottom:1px solid var(--border)}
+.controls button,.copy{border:1px solid var(--border);background:var(--bg);color:var(--muted);border-radius:7px;padding:7px 12px;font:600 .875rem/1.4 var(--mono)}.controls button:hover,.copy:hover{border-color:var(--blue);color:var(--ink)}.controls button[aria-pressed=true]{color:var(--blue);background:#19304d;border-color:#5483c1}.mode{margin-left:auto}
+.columns{display:grid;grid-template-columns:1fr 1fr}.pane{min-width:0;background:var(--code)}.pane + .pane{border-left:1px solid var(--border)}.pane h3{margin:0;padding:12px 16px;border-bottom:1px solid var(--border);font:600 .85rem/1.4 var(--mono);background:var(--panel);color:var(--muted)}pre{color:#c2d6ee;font:.875rem/1.65 var(--mono);margin:0;padding:16px;overflow:auto;tab-size:2}.pane pre{height:238px}.line{display:block;min-width:max-content;white-space:pre}.change{background:#113427;color:#a6f5c8}
+.result{display:flex;align-items:baseline;gap:12px;padding:13px 16px;border-top:1px solid var(--border);min-height:58px}.state{color:var(--green);font:700 .875rem/1.45 var(--mono);white-space:nowrap}.state.warning{color:var(--amber)}#explain{color:var(--muted);font-size:.9rem}.links{display:flex;gap:10px 20px;flex-wrap:wrap;margin:15px 0 0}.links a{font-size:.875rem;text-underline-offset:4px}
+.run{margin-top:42px;display:grid;grid-template-columns:1fr 1.7fr;gap:28px;align-items:start}.run p{color:var(--muted)}.shell{min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--code);overflow:hidden}.shell-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 15px;border-bottom:1px solid var(--border);background:var(--panel);color:var(--muted);font:600 .85rem var(--mono)}.shell pre{font-size:.8rem}
+footer{border-top:1px solid var(--border);color:var(--muted);padding:20px 0 26px;font-size:.875rem}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
+.hero-actions{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-top:24px}.primary{display:inline-block;background:var(--green);color:var(--bg);border-radius:8px;padding:9px 16px;font-weight:700;text-decoration:none}.primary:hover{color:var(--bg);background:#adefcf}.hero-actions a:last-child{text-underline-offset:4px}
+.inspector{margin-bottom:42px}.inspector-box{padding:18px 20px;border:1px solid var(--border);border-radius:14px;background:var(--panel)}.file-controls{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}.file-controls label{font-weight:650}.file-controls input{font:inherit;color:var(--muted);max-width:100%}.file-controls input::file-selector-button{font:inherit;font-weight:650;background:var(--blue);color:var(--bg);padding:7px 12px;border:0;border-radius:6px;margin-right:10px;cursor:pointer}.file-controls input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.inspect-status{margin:12px 0 0;color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}.inspect-status.warning{color:var(--amber)}.inspection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);margin:16px 0 0;border:1px solid var(--border);border-radius:9px;overflow:hidden}.inspection[hidden]{display:none}.inspection div{padding:10px 12px;background:var(--code);min-width:0}.inspection dt{font-size:.85rem;color:var(--muted);margin-bottom:3px}.inspection dd{font:.875rem/1.45 var(--mono);margin:0;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}.inspection .inspect-digest{grid-column:1/-1}.inspect-help{color:var(--muted);font-size:.875rem;margin:10px 0 0}
+@media(max-width:760px){.hero .wrap,.run{grid-template-columns:1fr;gap:24px}.hero{padding:37px 0 30px}.summary{display:flex;gap:18px;flex-wrap:wrap;border-left:none;padding:0}.summary div{grid-template-columns:auto 1fr;gap:6px}main{padding-top:30px}}
+@media(max-width:520px){.wrap{width:calc(100% - 28px)}.columns,.inspection{grid-template-columns:1fr}.pane + .pane{border-left:none;border-top:1px solid var(--border)}.pane pre{height:auto;min-height:150px;max-height:236px}.controls{gap:7px;padding:11px}.controls button{padding:7px 8px}.mode{margin-left:0}.result{flex-wrap:wrap;gap:3px}.shell pre{max-width:100%}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Site"><a class="brand" href="#top"><span aria-hidden="true">&gt;_</span>wheel-license-audit</a><a class="repo" href="https://github.com/DeboshCode/wheel-license-audit">GitHub repository</a></nav></header>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div><p class="context">PYTHON WHEELS · SPDX</p><h1>Check the license inside a Python wheel</h1><p class="lead">Read a wheel’s license declaration and SHA-256 directly in your browser. Use the CLI to check a directory of wheels or enrich a CycloneDX export.</p><div class="hero-actions"><a class="primary" href="#inspect">Inspect a wheel</a><a href="#compare">Compare a uv export</a></div></div>
+    <dl class="summary" aria-label="Results for this example"><div><dt>3</dt><dd>wheels verified</dd></div><div><dt>1</dt><dd>expression added</dd></div><div><dt>2</dt><dd>components unchanged</dd></div></dl>
+  </div>
+</section>
+<main class="wrap">
+  <section class="inspector" aria-labelledby="inspect">
+    <h2 id="inspect">Inspect a local wheel</h2>
+    <p class="sub" id="wheel-intro">Choose one .whl file up to 64 MiB. The file stays in your browser.</p>
+    <div class="inspector-box">
+      <div class="file-controls"><label for="wheel-file">Python wheel</label><input id="wheel-file" type="file" accept=".whl" aria-describedby="wheel-intro wheel-help"></div>
+      <p class="inspect-status" id="wheel-status" role="status">Waiting for a .whl file.</p>
+      <dl class="inspection" id="wheel-details" hidden>
+        <div><dt>Package</dt><dd id="wheel-package"></dd></div>
+        <div><dt>License expression</dt><dd id="wheel-expression"></dd></div>
+        <div><dt>License classifiers</dt><dd id="wheel-classifiers"></dd></div>
+        <div><dt>Legacy License field</dt><dd id="wheel-legacy"></dd></div>
+        <div><dt>Declared license files</dt><dd id="wheel-license-files"></dd></div>
+        <div class="inspect-digest"><dt>File SHA-256</dt><dd id="wheel-hash"></dd></div>
+      </dl>
+    </div>
+    <p class="inspect-help" id="wheel-help">Preview reads up to 2 MiB of METADATA and shows declaration text as supplied. The CLI can validate SPDX expressions and verify hashes against an inventory.</p>
+    <div class="links"><a href="#local">Scan a whole directory</a><a href="https://github.com/DeboshCode/wheel-license-audit/issues/new?template=exporter.yml">Report a mismatch</a></div>
+    <noscript><p>Enable JavaScript to inspect files, or run the CLI locally.</p></noscript>
+  </section>
+  <section aria-labelledby="compare">
+    <h2 id="compare">Compare the export</h2>
+    <p class="sub">Explore an example generated by uv 0.14.0 in CycloneDX 1.5 format. Choose a package to see which fields changed and why.</p>
+    <div class="demo">
+      <div class="controls" aria-label="Comparison controls">
+        <button type="button" data-package="idna" aria-pressed="true">idna</button>
+        <button type="button" data-package="certifi" aria-pressed="false">certifi</button>
+        <button type="button" data-package="packaging" aria-pressed="false">packaging</button>
+        <button type="button" class="mode" id="mode" aria-pressed="false">Full SBOM</button>
+      </div>
+      <div class="columns">
+        <section class="pane" aria-labelledby="before-label"><h3 id="before-label">Original uv export · component excerpt</h3><pre tabindex="0"><code id="before"></code></pre></section>
+        <section class="pane" aria-labelledby="after-label"><h3 id="after-label">Enriched export · component excerpt</h3><pre tabindex="0"><code id="after"></code></pre></section>
+      </div>
+      <div class="result" aria-live="polite"><span class="state" id="state"></span><span id="explain"></span></div>
+    </div>
+    <noscript><p>JavaScript powers the comparison. The original and enriched files are also available below.</p></noscript>
+    <div class="links"><a href="https://github.com/DeboshCode/wheel-license-audit/blob/main/examples/uv/bom.json">Original JSON</a><a href="https://github.com/DeboshCode/wheel-license-audit/blob/main/examples/uv/enriched.json">Enriched JSON</a><a href="https://github.com/DeboshCode/wheel-license-audit/blob/main/examples/uv/report.json">Audit report</a></div>
+  </section>
+  <section class="run" aria-labelledby="local">
+    <div><h2 id="local">Scan a directory</h2><p>Download wheel_license_audit.py and verify its release checksum. Run the command with Python 3.9 or newer from the download directory. Replace ./wheels with your folder. Use a fresh output path.</p><div class="links"><a href="https://github.com/DeboshCode/wheel-license-audit/releases/tag/v0.8.0">Script and checksums</a><a href="https://github.com/DeboshCode/wheel-license-audit/tree/main/examples/uv">Reproduce the uv example</a><a href="https://github.com/DeboshCode/wheel-license-audit/blob/main/docs/action.md">GitHub Actions setup</a></div></div>
+    <div class="shell"><div class="shell-top"><span>Standalone Python script</span><button type="button" class="copy" id="copy">Copy command</button></div><pre tabindex="0"><code id="commands">python3 wheel_license_audit.py --scan ./wheels --summary &gt; report.json</code></pre></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Wheel License Audit · MIT license</span><span>License expressions are declarations from wheel metadata.</span></div></footer>
+<script id="data" type="application/json">
+{"before":{"bomFormat":"CycloneDX","specVersion":"1.5","version":1,"serialNumber":"urn:uuid:da7ac83b-5dc9-452a-b48e-90d9fdb4ad0b","metadata":{"timestamp":"2027-01-01T09:42:23.973515000Z","tools":[{"vendor":"Astral Software Inc.","name":"uv","version":"0.14.0"}],"component":{"type":"library","bom-ref":"wheel-audit-example-1@0.1.0","name":"wheel-audit-example","version":"0.1.0","properties":[{"name":"uv:package:is_project_root","value":"true"}]}},"components":[{"type":"library","bom-ref":"certifi-2@2025.11.12","name":"certifi","version":"2025.11.12","purl":"pkg:pypi/certifi@2025.11.12","externalReferences":[{"type":"distribution","url":"https://files.pythonhosted.org/packages/a2/8c/58f469717fa48465e4a50c014a0400602d3c437d7c0c468e17ada824da3a/certifi-2025.11.12.tar.gz","hashes":[{"alg":"SHA-256","content":"d8ab5478f2ecd78af242878415affce761ca6bc54a22a27e026d7c25357c3316"}]},{"type":"distribution","url":"https://files.pythonhosted.org/packages/70/7d/9bc192684cea499815ff478dfcdc13835ddf401365057044fb721ec6bddb/certifi-2025.11.12-py3-none-any.whl","hashes":[{"alg":"SHA-256","content":"97de8790030bbd5c2d96b7ec782fc2f7820ef8dba6db909ccf95449f2d062d4b"}]}]},{"type":"library","bom-ref":"idna-3@3.11","name":"idna","version":"3.11","purl":"pkg:pypi/idna@3.11","externalReferences":[{"type":"distribution","url":"https://files.pythonhosted.org/packages/6f/6d/0703ccc57f3a7233505399edb88de3cbd678da106337b9fcde432b65ed60/idna-3.11.tar.gz","hashes":[{"alg":"SHA-256","content":"795dafcc9c04ed0c1fb032c2aa73654d8e8c5023a7df64a53f39190ada629902"}]},{"type":"distribution","url":"https://files.pythonhosted.org/packages/0e/61/66938bbb5fc52dbdf84594873d5b51fb1f7c7794e9c0f5bd885f30bc507b/idna-3.11-py3-none-any.whl","hashes":[{"alg":"SHA-256","content":"771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea"}]}]},{"type":"library","bom-ref":"packaging-4@25.0","name":"packaging","version":"25.0","purl":"pkg:pypi/packaging@25.0","externalReferences":[{"type":"distribution","url":"https://files.pythonhosted.org/packages/a1/d4/1fc4078c65507b51b96ca8f8c3ba19e6a61c8253c72794544580a7b6c24d/packaging-25.0.tar.gz","hashes":[{"alg":"SHA-256","content":"d443872c98d677bf60f6a1f2f8c1cb748e8fe762d2bf9d3148b5599295b0fc4f"}]},{"type":"distribution","url":"https://files.pythonhosted.org/packages/20/12/38679034af332785aac8774540895e234f4d07f7545804097de4b666afd8/packaging-25.0-py3-none-any.whl","hashes":[{"alg":"SHA-256","content":"29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484"}]}]}],"dependencies":[{"ref":"certifi-2@2025.11.12"},{"ref":"idna-3@3.11"},{"ref":"packaging-4@25.0"}]},"after":{"bomFormat":"CycloneDX","specVersion":"1.5","version":2,"serialNumber":"urn:uuid:da7ac83b-5dc9-452a-b48e-90d9fdb4ad0b","metadata":{"timestamp":"2027-01-01T09:42:23.973515000Z","tools":[{"vendor":"Astral Software Inc.","name":"uv","version":"0.14.0"}],"component":{"type":"library","bom-ref":"wheel-audit-example-1@0.1.0","name":"wheel-audit-example","version":"0.1.0","properties":[{"name":"uv:package:is_project_root","value":"true"}]}},"components":[{"type":"library","bom-ref":"certifi-2@2025.11.12","name":"certifi","version":"2025.11.12","purl":"pkg:pypi/certifi@2025.11.12","externalReferences":[{"type":"distribution","url":"https://files.pythonhosted.org/packages/a2/8c/58f469717fa48465e4a50c014a0400602d3c437d7c0c468e17ada824da3a/certifi-2025.11.12.tar.gz","hashes":[{"alg":"SHA-256","content":"d8ab5478f2ecd78af242878415affce761ca6bc54a22a27e026d7c25357c3316"}]},{"type":"distribution","url":"https://files.pythonhosted.org/packages/70/7d/9bc192684cea499815ff478dfcdc13835ddf401365057044fb721ec6bddb/certifi-2025.11.12-py3-none-any.whl","hashes":[{"alg":"SHA-256","content":"97de8790030bbd5c2d96b7ec782fc2f7820ef8dba6db909ccf95449f2d062d4b"}]}]},{"type":"library","bom-ref":"idna-3@3.11","name":"idna","version":"3.11","purl":"pkg:pypi/idna@3.11","externalReferences":[{"type":"distribution","url":"https://files.pythonhosted.org/packages/6f/6d/0703ccc57f3a7233505399edb88de3cbd678da106337b9fcde432b65ed60/idna-3.11.tar.gz","hashes":[{"alg":"SHA-256","content":"795dafcc9c04ed0c1fb032c2aa73654d8e8c5023a7df64a53f39190ada629902"}]},{"type":"distribution","url":"https://files.pythonhosted.org/packages/0e/61/66938bbb5fc52dbdf84594873d5b51fb1f7c7794e9c0f5bd885f30bc507b/idna-3.11-py3-none-any.whl","hashes":[{"alg":"SHA-256","content":"771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea"}]}],"licenses":[{"expression":"BSD-3-Clause"}]},{"type":"library","bom-ref":"packaging-4@25.0","name":"packaging","version":"25.0","purl":"pkg:pypi/packaging@25.0","externalReferences":[{"type":"distribution","url":"https://files.pythonhosted.org/packages/a1/d4/1fc4078c65507b51b96ca8f8c3ba19e6a61c8253c72794544580a7b6c24d/packaging-25.0.tar.gz","hashes":[{"alg":"SHA-256","content":"d443872c98d677bf60f6a1f2f8c1cb748e8fe762d2bf9d3148b5599295b0fc4f"}]},{"type":"distribution","url":"https://files.pythonhosted.org/packages/20/12/38679034af332785aac8774540895e234f4d07f7545804097de4b666afd8/packaging-25.0-py3-none-any.whl","hashes":[{"alg":"SHA-256","content":"29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484"}]}]}],"dependencies":[{"ref":"certifi-2@2025.11.12"},{"ref":"idna-3@3.11"},{"ref":"packaging-4@25.0"}]}}
+</script>
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById('data').textContent);
+  const packages = [...document.querySelectorAll('[data-package]')];
+  const mode = document.getElementById('mode');
+  const copy = document.getElementById('copy');
+  const commands = document.getElementById('commands');
+  let selected = 'idna';
+  let full = false;
+  const detail = {
+    idna: ['Expression added', 'The verified wheel declares BSD-3-Clause. The export now carries that expression.'],
+    certifi: ['Unchanged', 'The verified wheel has MPL-2.0 in the legacy License field. That text stays in the audit report.'],
+    packaging: ['Unchanged', 'The verified wheel supplies license classifiers. The writer requires a License-Expression field.']
+  };
+  const excerpt = (bom, name) => {
+    const component = bom.components.find(item => item.name === name);
+    return Object.fromEntries(Object.entries(component).filter(([key]) =>
+      ['name','version','purl','licenses'].includes(key)));
+  };
+  function format(target, value, showChanges) {
+    const lines = JSON.stringify(value, null, 2).split('\n');
+    const fragment = document.createDocumentFragment();
+    let licenseIndent = -1;
+    for (const text of lines) {
+      const row = document.createElement('span');
+      row.className = 'line';
+      const indent = text.length - text.trimStart().length;
+      if (showChanges && text.trimStart().startsWith('"licenses": [')) licenseIndent = indent;
+      if (showChanges && (licenseIndent >= 0 || (full && /^  "version":/.test(text)))) row.classList.add('change');
+      if (licenseIndent === indent && text.trimStart().startsWith(']')) licenseIndent = -1;
+      row.textContent = text || ' ';
+      fragment.append(row);
+    }
+    target.replaceChildren(fragment);
+    target.parentElement.scrollTop = 0;
+  }
+  function render() {
+    for (const button of packages) button.setAttribute('aria-pressed', String(!full && button.dataset.package === selected));
+    mode.setAttribute('aria-pressed', String(full));
+    const label = full ? 'full SBOM' : 'component excerpt';
+    document.getElementById('before-label').textContent = 'Original uv export · ' + label;
+    document.getElementById('after-label').textContent = 'Enriched export · ' + label;
+    format(document.getElementById('before'), full ? data.before : excerpt(data.before, selected), false);
+    format(document.getElementById('after'), full ? data.after : excerpt(data.after, selected), true);
+    const [state, explanation] = full
+      ? ['BOM version 1 to 2', 'The BOM version increases once. The only component change is the idna expression.']
+      : detail[selected];
+    document.getElementById('state').textContent = state;
+    document.getElementById('state').classList.toggle('warning', state === 'Unchanged');
+    document.getElementById('explain').textContent = explanation;
+  }
+  for (const button of packages) button.addEventListener('click', () => { selected = button.dataset.package; full = false; render(); });
+  mode.addEventListener('click', () => { full = !full; render(); });
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(commands.textContent);
+      copy.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(commands);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = 'Commands selected';
+    }
+    setTimeout(() => { copy.textContent = 'Copy command'; }, 1800);
+  });
+  render();
+})();
+</script>
+<script type="module" src="inspect.mjs"></script>
+</body>
+</html>
