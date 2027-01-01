@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 from zipfile import BadZipFile, ZipFile
 
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 MAX_METADATA_BYTES = 2 * 1024 * 1024
 MAX_LEGACY_LICENSE_CHARS = 256
 PYPI_PURL = re.compile(r"pkg:pypi/([^/@?#]+)@([^/?#]+)(?:\?[^#]*)?$")

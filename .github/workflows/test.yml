@@ -33,3 +33,65 @@ jobs:
           python -m pip download --only-binary=:all: --no-deps -d wheels certifi==2025.11.12 idna==3.11 packaging==25.0
           python wheel_license_audit.py --require-sha256 examples/uv/bom.json wheels > actual.json
           diff -u examples/uv/report.json actual.json
+      - id: audit
+        uses: ./
+        with:
+          sbom: examples/uv/bom.json
+          wheelhouse: wheels
+      - run: diff -u examples/uv/report.json "$REPORT"
+        env:
+          REPORT: ${{ steps.audit.outputs.report-path }}
+      - name: Simulate an incomplete wheelhouse
+        run: mkdir incomplete
+      - id: incomplete
+        continue-on-error: true
+        uses: ./
+        with:
+          sbom: examples/uv/bom.json
+          wheelhouse: incomplete
+      - name: Verify that a failed audit still returns JSON
+        env:
+          REPORT: ${{ steps.incomplete.outputs.report-path }}
+          RESULT: ${{ steps.incomplete.outcome }}
+        run: |
+          test "$RESULT" = failure
+          python -c 'import json,sys; assert [c["status"] for c in json.load(open(sys.argv[1]))["components"]] == ["missing-wheel"] * 3' "$REPORT"
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip wheel --no-deps . -w dist
+          cd dist
+          python -m pip install --no-index --no-deps ./*.whl
+          test "$(wheel-license-audit --version)" = "$(python ../wheel_license_audit.py --version)"
+          sha256sum *.whl > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution
+          path: dist/
+          retention-days: 7
+  release:
+    needs: [test, uv-export, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'DeboshCode/wheel-license-audit' && github.event.head_commit.message == 'Release v0.5.0'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+      - name: Publish tested wheel and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          gh release create v0.5.0 wheel_license_audit-0.5.0-py3-none-any.whl SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Wheel License Audit 0.5.0" \
+            --notes "Run the offline audit as a GitHub Action or install the attached wheel with pip. The Action checks SHA-256 by default and exposes a JSON report. See the [workflow example](https://github.com/DeboshCode/wheel-license-audit/blob/$GITHUB_SHA/docs/action.md). Pin the Action to $GITHUB_SHA for reproducible builds."

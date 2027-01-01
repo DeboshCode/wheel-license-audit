@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Run the CLI in GitHub Actions with SHA-256 verification enabled by default.
+- Test the Action against a real uv export and an incomplete wheelhouse.
+- Build an installable wheel and publish its checksum with the release.
+
 ## 0.4.0
 
 - Read wheel distribution hashes in uv CycloneDX exports when component SHA-256 values are absent.

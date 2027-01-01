@@ -2,6 +2,20 @@
 
 A dependency-free CLI that checks a CycloneDX JSON SBOM against a local wheelhouse. Use it when an SBOM lists Python dependencies but you need to see which license expressions the actual artifacts declare before installing them.
 
+## Quick start
+
+[GitHub Actions workflow](docs/action.md) · [Download the wheel and checksums](https://github.com/DeboshCode/wheel-license-audit/releases/latest) · [Try a real example](examples/uv/README.md)
+
+From a checkout with Python 3.9+ and pip, run this smoke test. Only the download step needs a network connection. No package is installed.
+
+```sh
+wheels="$(mktemp -d)"
+python3 -m pip download --only-binary=:all: --no-deps -d "$wheels" certifi==2025.11.12 idna==3.11 packaging==25.0
+python3 wheel_license_audit.py --require-sha256 examples/uv/bom.json "$wheels"
+```
+
+All three files should match. Only idna declares a license expression. See the [expected JSON](examples/uv/report.json).
+
 ## Using uv?
 
 [Run the three-package example](examples/uv/README.md) with a real uv 0.14.0 CycloneDX export. The CLI checks local wheels against the hashes embedded in distribution references, then reports their license metadata. GitHub Actions compares the output to the checked-in report.
