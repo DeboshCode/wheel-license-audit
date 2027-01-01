@@ -6,13 +6,25 @@ Read license declarations from Python wheels without installing them. Scan a fol
 
 ## Try it without an SBOM
 
+Install from [PyPI](https://pypi.org/project/wheel-license-audit/) in a Python 3.9+ virtual environment. This example downloads two wheels without installing either dependency.
+
+```sh
+python3 -m pip install wheel-license-audit
+python3 -m pip download --only-binary=:all: --no-deps -d wheels idna==3.11 certifi==2025.11.12
+wheel-license-audit --scan ./wheels --summary > report.json
+```
+
+In a fresh directory, expect one declared expression (`BSD-3-Clause` for idna) and one missing expression (certifi still has a legacy `MPL-2.0` field). The JSON report includes each file's SHA-256. To check your own build, replace `./wheels` with `./dist`.
+
+For CycloneDX enrichment, install `python3 -m pip install 'wheel-license-audit[enrich]'`.
+
+### Standalone script
+
 [Download the standalone Python script](https://github.com/DeboshCode/wheel-license-audit/releases/download/v0.8.0/wheel_license_audit.py) and compare its SHA-256 with the [release checksums](https://github.com/DeboshCode/wheel-license-audit/releases/download/v0.8.0/SHA256SUMS). Use Python 3.9 or newer. No clone or package installation is required.
 
 ```sh
 python3 wheel_license_audit.py --scan ./wheels --summary > report.json
 ```
-
-If you have no wheels yet, run `python3 -m pip download --only-binary=:all: --no-deps -d wheels idna==3.11 certifi==2025.11.12` first. The summary shows a BSD-3-Clause expression for idna and a legacy field for certifi. The JSON report includes each file's SHA-256.
 
 Scan mode groups top-level wheel files by normalized metadata name and exact version. Its `pkg:pypi` identifiers are derived from local metadata (including private builds) and do not establish origin or public availability. It records hashes without verifying them against an external source. Empty folders return exit 1. The optional summary goes to stderr and can also accompany a regular SBOM audit. Use strict mode below to verify files against an inventory.
 
