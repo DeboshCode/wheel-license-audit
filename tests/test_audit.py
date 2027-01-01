@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 import sys
@@ -28,6 +29,7 @@ class AuditTest(unittest.TestCase):
             for value in classifiers:
                 headers += f"Classifier: {value}\n"
             archive.writestr(f"{name}-{version}.dist-info/METADATA", headers + "\n")
+        return path
 
     def test_audits_each_artifact_and_preserves_input(self):
         self.wheel("demo_lib", "1.2", "linux", "MIT")
@@ -91,6 +93,57 @@ class AuditTest(unittest.TestCase):
         result = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
+
+    def test_strict_verification_filters_same_identity_wheels(self):
+        matching = self.wheel("demo_lib", "1", "any", "MIT")
+        self.wheel("demo_lib", "1", "other", "BSD-3-Clause")
+        wrong_name = self.wheel("other", "1", "any", "MIT")
+        digest = hashlib.sha256(matching.read_bytes()).hexdigest()
+        wrong_digest = hashlib.sha256(wrong_name.read_bytes()).hexdigest()
+        hashes = [{"alg": "SHA-256", "content": value} for value in (digest.upper(), wrong_digest)]
+        bom = {"bomFormat": "CycloneDX", "components": [
+            {"purl": "pkg:pypi/demo-lib@1", "hashes": hashes},
+            {"purl": "pkg:pypi/demo-lib@1", "hashes": hashes[1:]},
+            {"purl": "pkg:pypi/demo-lib@1", "hashes": [{"alg": "SHA-512", "content": "0" * 128}]},
+            {"purl": "pkg:pypi/demo-lib@2", "hashes": hashes},
+        ]}
+        rows = audit(bom, self.wheelhouse, require_sha256=True)["components"]
+        self.assertEqual(
+            [row["status"] for row in rows],
+            ["declared", "sha256-mismatch", "missing-sha256", "missing-wheel"],
+        )
+        self.assertEqual(rows[0]["artifacts"], [{
+            "wheel": matching.name, "license_expression": "MIT", "sha256": digest,
+        }])
+        self.assertTrue(all(not row["artifacts"] for row in rows[1:]))
+        default = audit(bom, self.wheelhouse)["components"][0]
+        self.assertEqual(default["status"], "conflicting")
+        self.assertTrue(all("sha256" not in artifact for artifact in default["artifacts"]))
+
+    def test_strict_cli_exit_codes(self):
+        wheel = self.wheel("demo", "1", "any", "MIT")
+        digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
+        sbom = self.wheelhouse / "bom.json"
+        component = {"purl": "pkg:pypi/demo@1"}
+        command = [sys.executable, str(SCRIPT), "--require-sha256", str(sbom), str(self.wheelhouse)]
+        cases = [
+            ([{**component, "hashes": [{"alg": "SHA-256", "content": digest}]}], 0, "declared"),
+            ([{**component, "hashes": [{"alg": "SHA-256", "content": "0" * 64}]}], 1, "sha256-mismatch"),
+            ([component], 1, "missing-sha256"),
+            ([], 1, None),
+            ([{**component, "hashes": [{"alg": "SHA-256", "content": "bad"}]}], 2, None),
+        ]
+        for components, code, status in cases:
+            with self.subTest(components=components):
+                sbom.write_text(json.dumps({"bomFormat": "CycloneDX", "components": components}), encoding="utf-8")
+                result = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(result.returncode, code)
+                if code == 2:
+                    self.assertIn("invalid SHA-256 digest", result.stderr)
+                    self.assertEqual(result.stdout, "")
+                else:
+                    report = json.loads(result.stdout)
+                    self.assertEqual([row["status"] for row in report["components"]], [status] if status else [])
 
 
 if __name__ == "__main__":

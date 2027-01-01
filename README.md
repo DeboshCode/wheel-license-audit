@@ -2,6 +2,14 @@
 
 A dependency-free CLI that checks a CycloneDX JSON SBOM against a local wheelhouse. Use it when an SBOM lists Python dependencies but you need to see which license expressions the actual artifacts declare before installing them.
 
+## What the audit found
+
+In a [paired study of Python tooling](study/RESULTS.md), 3 of 28 earlier wheels declared a license expression, compared with 20 of 28 later wheels. The same project can require different handling across releases.
+
+Three of the 57 files had neither a license classifier nor an expression. Inspecting their METADATA showed a legacy `License` header in all three — `Apache-2.0` for coverage 7.12.0 and `MIT` for pdm 2.22.3 and pre-commit 4.5.0. Treat `undeclared` as a prompt to inspect the artifact. It does not mean that license information is absent.
+
+[Reproduce the sample](study/README.md) · [Raw JSON](study/report.json) · [Pinned inputs](study/pypi-sample.json)
+
 ## Run locally
 
 Requires Python 3.9 or newer.
@@ -21,6 +29,22 @@ The report goes to stdout. The tool reads top-level PyPI components with version
 | `missing-wheel` | No local wheel matches the component identity |
 
 When an expression is absent, v0.2.0 also reports verbatim license classifiers in an optional artifact field, `license_classifiers`. The component status still reflects expression coverage. Reported expressions are package metadata declarations. The tool does not infer a license from classifiers, evaluate license obligations, or verify that the local wheel came from the SBOM's original build. Differences between declaration strings are surfaced for review, even if they might be semantically equivalent. Unversioned and non-PyPI components are skipped. Invalid input returns exit code 2.
+
+## Verify the exact files in CI
+
+From a checkout, run the script directly or install it in a virtual environment with `python3 -m pip install .` for the `wheel-license-audit` command.
+
+```sh
+python3 wheel_license_audit.py --require-sha256 bom.json ./wheelhouse > report.json
+```
+
+Use a trusted SBOM with component-level SHA-256 hashes of wheel files. Each supported component needs at least one local wheel matching its name, version and one allowed digest. Only matching files appear in the report. Source archives and rebuilt wheels can have different hashes. Equality with a supplied digest does not establish provenance.
+
+- Exit 0 means every supported component matched in strict mode. License status can still be `undeclared`, `partial` or `conflicting`. Without the flag, a completed report exits 0 even with missing wheels.
+- Exit 1 in strict mode means no supported components, or at least one `missing-wheel`, `missing-sha256` or `sha256-mismatch`. The JSON report remains available.
+- Exit 2 means an input or command error.
+
+Only top-level components with versioned PyPI purls are in scope. Nested components, unrelated files and other ecosystems are outside the coverage guarantee. The CLI parses every local wheel, so a malformed wheel can interrupt the run.
 
 ## Why this exists
 

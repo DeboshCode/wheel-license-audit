@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Verify wheel bytes against component hashes with `--require-sha256` and report verification gaps separately from missing expressions.
+- Install a console command from a checkout.
+- Add a reproducible 57-wheel sample, paired release comparison and JSON report.
+
 ## 0.2.0
 
 - When a wheel lacks License-Expression, report its original license classifiers in the optional artifact field `license_classifiers`. Expression coverage statuses stay the same.

@@ -1,0 +1,783 @@
+{
+  "components": [
+    {
+      "purl": "pkg:pypi/black@24.10.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "black-24.10.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "3bb2b7a1f7b685f85b11fed1ef10f8a9148bceb49853e47a294a3dd963c1dd7d",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/black@25.11.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "black-25.11.0-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "e3f562da087791e96cefcd9dda058380a442ab322a02e222add53736451f604b"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/build@1.2.2.post1",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "build-1.2.2.post1-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "1d61c0887fa860c01971625baae8bdd338e517b836a2f70dd1f7aa3a6b2fc5b5",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/build@1.3.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "build-1.3.0-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "7145f0b5061ba90a1500d60bd1b13ca0a8a4cebdd0cc16ed8adf1c0e739f43b4"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/certifi@2024.12.14",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "certifi-2024.12.14-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "1275f7a45be9464efc1173084eaa30f866fe2e47d389406136d332ed4967ec56",
+          "license_classifiers": [
+            "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/certifi@2025.11.12",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "certifi-2025.11.12-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "97de8790030bbd5c2d96b7ec782fc2f7820ef8dba6db909ccf95449f2d062d4b",
+          "license_classifiers": [
+            "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/click@8.1.8",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "click-8.1.8-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "63c132bbbed01578a06712a2d1f497bb62d9c1c0d329b7903a866228027263b2",
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/click@8.3.1",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "click-8.3.1-py3-none-any.whl",
+          "license_expression": "BSD-3-Clause",
+          "sha256": "981153a64e25f12d547d3426c367a4857371575ee7ad18df2a6183ab0545b2a6"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/coverage@7.6.10",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "coverage-7.6.10-pp39.pp310-none-any.whl",
+          "license_expression": null,
+          "sha256": "fd34e7b3405f0cc7ab03d54a334c17a9e802897580d964bd8c2001f4b9fd488f",
+          "license_classifiers": [
+            "License :: OSI Approved :: Apache Software License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/coverage@7.12.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "coverage-7.12.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "159d50c0b12e060b15ed3d39f87ed43d4f7f7ad40b8a534f4dd331adbb51104a"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/filelock@3.16.1",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "filelock-3.16.1-py3-none-any.whl",
+          "license_expression": "Unlicense",
+          "sha256": "2082e5703d51fbf98ea75855d9d5527e33d8ff23099bec374a134febee6946b0"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/filelock@3.20.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "filelock-3.20.0-py3-none-any.whl",
+          "license_expression": "Unlicense",
+          "sha256": "339b4732ffda5cd79b13f4e2711a31b0365ce445d95d243bb996273d072546a2"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/flit-core@3.10.1",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "flit_core-3.10.1-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "cb31a76e8b31ad3351bb89e531f64ef2b05d1e65bd939183250bf81ddf4922a8",
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/flit-core@3.12.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "flit_core-3.12.0-py3-none-any.whl",
+          "license_expression": "BSD-3-Clause",
+          "sha256": "e7a0304069ea895172e3c7bb703292e992c5d1555dd1233ab7b5621b5b69e62c"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/hatch@1.13.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "hatch-1.13.0-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "bb1a18558a626279cae338b4d8a9d3ca4226d5e06d50de600608c57acd131b67"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/hatch@1.15.1",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "hatch-1.15.1-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "99dccb26b00226056142f89d6e286be61e2d7b5b5b4e6178ebbe9298c1bc45d9"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/hatchling@1.26.3",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "hatchling-1.26.3-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "c407e1c6c17b574584a66ae60e8e9a01235ecb6dc61d01559bb936577aaf5846",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/hatchling@1.27.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "hatchling-1.27.0-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "d3a2f3567c4f926ea39849cdf924c7e99e6686c9c8e288ae1037c8fa2a5d937b"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/idna@3.10",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "idna-3.10-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3",
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/idna@3.11",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "idna-3.11-py3-none-any.whl",
+          "license_expression": "BSD-3-Clause",
+          "sha256": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/installer@0.7.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "installer-0.7.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "05d1933f0a5ba7d8d6296bb6d5018e7c94fa473ceb10cf198a92ccea19c27b53",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/nox@2024.10.9",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "nox-2024.10.9-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "1d36f309a0a2a853e9bccb76bbef6bb118ba92fa92674d15604ca99adeb29eab",
+          "license_classifiers": [
+            "License :: OSI Approved :: Apache Software License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/nox@2025.11.12",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "nox-2025.11.12-py3-none-any.whl",
+          "license_expression": "Apache-2.0",
+          "sha256": "707171f9f63bc685da9d00edd8c2ceec8405b8e38b5fb4e46114a860070ef0ff"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/packaging@24.2",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "packaging-24.2-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759",
+          "license_classifiers": [
+            "License :: OSI Approved :: Apache Software License",
+            "License :: OSI Approved :: BSD License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/packaging@25.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "packaging-25.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+          "license_classifiers": [
+            "License :: OSI Approved :: Apache Software License",
+            "License :: OSI Approved :: BSD License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pdm@2.22.3",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "pdm-2.22.3-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "e868f5ff46aa716b33aa69a10678447af681c26864b2992c4cb1f853a0f958cc"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pdm@2.26.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "pdm-2.26.0-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "ed164843f1849148a5c66073b29028a701205465484e3f0a7066016b42d5e3fb"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pip@24.3.1",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "pip-24.3.1-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "3790624780082365f47549d032f3770eeb2b1e8bd1f7b2e02dace1afa361b4ed",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pip@25.3",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "pip-25.3-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pip-tools@7.4.1",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "pip_tools-7.4.1-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "4c690e5fbae2f21e87843e89c26191f0d9454f362d8acdbd695716493ec8b3a9",
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pip-tools@7.5.2",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "pip_tools-7.5.2-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "2fe16db727bbe5bf28765aeb581e792e61be51fc275545ef6725374ad720a1ce",
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pluggy@1.5.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "pluggy-1.5.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "44e1ad92c8ca002de6377e165f3e0f1be63266ab4d554740532335b9d75ea669",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pluggy@1.6.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "pluggy-1.6.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/poetry@2.0.1",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "poetry-2.0.1-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "eb780a8acbd6eec4bc95e8ba104058c5129ea5a44115fc9b1fc0a2235412734d",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/poetry@2.2.1",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "poetry-2.2.1-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "f5958b908b96c5824e2acbb8b19cdef8a3351c62142d7ecff2d705396c8ca34c"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/poetry-core@2.0.1",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "poetry_core-2.0.1-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "a3c7009536522cda4eb0fb3805c9dc935b5537f8727dd01efb9c15e51a17552b",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/poetry-core@2.2.1",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "poetry_core-2.2.1-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "bdfce710edc10bfcf9ab35041605c480829be4ab23f5bc01202cfe5db8f125ab"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pre-commit@4.0.1",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "pre_commit-4.0.1-py2.py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "efde913840816312445dc98787724647c65473daefe420785f885e8ed9a06878",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pre-commit@4.5.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "pre_commit-4.5.0-py2.py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "25e2ce09595174d9c97860a95609f9f852c0614ba602de3561e267547f2335e1"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest@8.3.4",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "pytest-8.3.4-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "50e16d954148559c9a74109af1eaf0c945ba2d8f30f0a3d3335edde19788b6f6",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest@9.0.1",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "pytest-9.0.1-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "67be0030d194df2dfa7b556f2e56fb3c3315bd5c8822c6951162b92b32ce7dad"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-cov@6.0.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "pytest_cov-6.0.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "eee6f1b9e61008bd34975a4d5bab25801eb31898b032dd55addc93e96fcaaa35",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/pytest-cov@7.0.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "pytest_cov-7.0.0-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "3b8e9558b16cc1479da72058bdecf8073661c7f57f7d3c5f22a1c23507f2d861"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/requests@2.32.3",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "requests-2.32.3-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6",
+          "license_classifiers": [
+            "License :: OSI Approved :: Apache Software License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/requests@2.32.5",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "requests-2.32.5-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "2462f94637a34fd532264295e186976db0f5d453d1cdd31473c85a6a161affb6",
+          "license_classifiers": [
+            "License :: OSI Approved :: Apache Software License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/setuptools@75.6.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "setuptools-75.6.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "ce74b49e8f7110f9bf04883b730f4765b774ef3ef28f722cce7c273d253aaf7d",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/setuptools@80.9.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "setuptools-80.9.0-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tox@4.23.2",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "tox-4.23.2-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "452bc32bb031f2282881a2118923176445bac783ab97c874b8770ab4c3b76c38"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tox@4.32.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "tox-4.32.0-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "451e81dc02ba8d1ed20efd52ee409641ae4b5d5830e008af10fe8823ef1bd551"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/twine@5.1.1",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "twine-5.1.1-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "215dbe7b4b94c2c50a7315c0275d2258399280fbb7d04182c7e55e24b5f93997",
+          "license_classifiers": [
+            "License :: OSI Approved :: Apache Software License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/twine@6.2.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "twine-6.2.0-py3-none-any.whl",
+          "license_expression": "Apache-2.0",
+          "sha256": "418ebf08ccda9a8caaebe414433b0ba5e25eb5e4a927667122fbe8f829f985d8"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/urllib3@2.3.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "urllib3-2.3.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "1cee9ad369867bfdbbb48b7dd50374c0967a0bb7710050facf0dd6911440e3df",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/urllib3@2.5.0",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "urllib3-2.5.0-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "e6b01673c0fa6a13e374b50871808eb3bf7046c4b125b216f6bf1cc604cff0dc"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/virtualenv@20.28.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "virtualenv-20.28.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "23eae1b4516ecd610481eda647f3a7c09aea295055337331bb4e6892ecce47b0",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/virtualenv@20.35.4",
+      "bom_ref": null,
+      "status": "declared",
+      "artifacts": [
+        {
+          "wheel": "virtualenv-20.35.4-py3-none-any.whl",
+          "license_expression": "MIT",
+          "sha256": "c21c9cede36c9753eeade68ba7d523529f228a403463376cf821eaae2b650f1b"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/wheel@0.45.0",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "wheel-0.45.0-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "52f0baa5e6522155090a09c6bd95718cc46956d1b51d537ea5454249edb671c7",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/wheel@0.45.1",
+      "bom_ref": null,
+      "status": "undeclared",
+      "artifacts": [
+        {
+          "wheel": "wheel-0.45.1-py3-none-any.whl",
+          "license_expression": null,
+          "sha256": "708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248",
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ]
+        }
+      ]
+    }
+  ]
+}

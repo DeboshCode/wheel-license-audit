@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wheel-license-audit"
+dynamic = ["version"]
+description = "Check Python wheel license declarations against a CycloneDX SBOM offline"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/DeboshCode/wheel-license-audit"
+
+[project.scripts]
+wheel-license-audit = "wheel_license_audit:main"
+
+[tool.setuptools]
+py-modules = ["wheel_license_audit"]
+
+[tool.setuptools.dynamic]
+version = {attr = "wheel_license_audit.VERSION"}
