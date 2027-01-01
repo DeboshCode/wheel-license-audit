@@ -4,6 +4,8 @@ Check Python wheel licenses offline, or fill missing license expressions in a Cy
 
 **[Reproducible study of 100 top-ranked PyPI projects](study/ranked/README.md)** · A CycloneDX 1.6 requirements export contained no license expressions. Checking one pinned wheel per project added 64 expressions and left 36 entries unchanged. [Inspect each result](study/ranked/RESULTS.md) or [run the comparison](.github/workflows/coverage-study.yml).
 
+[Try a full MkDocs dependency graph](examples/mkdocs/README.md) or [return both the audit and enriched SBOM in GitHub Actions](docs/action.md#return-a-separate-enriched-sbom).
+
 ## Add license expressions to a uv export
 
 [Walk through the three-wheel example on DEV](https://dev.to/deboshcode/why-only-one-of-three-verified-python-wheels-added-a-license-to-my-uv-sbom-7ea) to see why only one package gains a license expression.

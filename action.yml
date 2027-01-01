@@ -11,7 +11,14 @@ inputs:
     description: Require SHA-256 verification. Use 'true' or 'false'.
     required: false
     default: 'true'
+  enrich:
+    description: Write a separate CycloneDX document. Requires SHA-256 verification and packaging>=24.2.
+    required: false
+    default: 'false'
 outputs:
+  enriched-path:
+    description: Path to the enriched SBOM, available only after successful enrichment.
+    value: ${{ steps.enrichment.outputs.path }}
   report-path:
     description: Absolute path to the report under RUNNER_TEMP.
     value: ${{ steps.report.outputs.path }}
@@ -34,9 +41,18 @@ runs:
         WHEEL_AUDIT_SBOM: ${{ inputs.sbom }}
         WHEEL_AUDIT_WHEELHOUSE: ${{ inputs.wheelhouse }}
         WHEEL_AUDIT_REQUIRE_SHA256: ${{ inputs.require-sha256 }}
+        WHEEL_AUDIT_ENRICH: ${{ inputs.enrich }}
         WHEEL_AUDIT_REPORT: ${{ steps.report.outputs.path }}
       run: |
         flags=()
+        case "$WHEEL_AUDIT_ENRICH" in
+          false) ;;
+          true) [[ "$WHEEL_AUDIT_REQUIRE_SHA256" == true ]] || {
+            echo 'enrich requires require-sha256=true' >&2
+            exit 2
+          } ;;
+          *) echo "enrich must be 'true' or 'false'" >&2; exit 2 ;;
+        esac
         case "$WHEEL_AUDIT_REQUIRE_SHA256" in
           true) flags+=(--require-sha256) ;;
           false) ;;
@@ -45,3 +61,18 @@ runs:
 
         python3 -I "$WHEEL_AUDIT_SCRIPT_DIR/wheel_license_audit.py" "${flags[@]}" \
           -- "$WHEEL_AUDIT_SBOM" "$WHEEL_AUDIT_WHEELHOUSE" > "$WHEEL_AUDIT_REPORT"
+
+    - name: Write enriched CycloneDX document
+      if: success() && inputs.enrich == 'true'
+      id: enrichment
+      shell: bash
+      env:
+        SCRIPT_DIR: ${{ github.action_path }}
+        SBOM: ${{ inputs.sbom }}
+        WHEELS: ${{ inputs.wheelhouse }}
+        REPORT: ${{ steps.report.outputs.path }}
+      run: |
+        output="${REPORT%/*}/enriched.json"
+        python3 -I "$SCRIPT_DIR/wheel_license_audit.py" --enrich -- "$SBOM" "$WHEELS" > "$output.tmp"
+        mv "$output.tmp" "$output"
+        printf 'path=%s\n' "$output" >> "$GITHUB_OUTPUT"

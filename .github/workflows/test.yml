@@ -49,6 +49,33 @@ jobs:
       - run: diff -u examples/uv/report.json "$REPORT"
         env:
           REPORT: ${{ steps.audit.outputs.report-path }}
+      - id: enrich
+        uses: ./
+        with:
+          sbom: examples/uv/bom.json
+          wheelhouse: wheels
+          enrich: 'true'
+      - name: Check both Action outputs
+        env:
+          REPORT: ${{ steps.enrich.outputs.report-path }}
+          ENRICHED: ${{ steps.enrich.outputs.enriched-path }}
+          DEFAULT_OUTPUT: ${{ steps.audit.outputs.enriched-path }}
+        run: |
+          test -z "$DEFAULT_OUTPUT"
+          diff -u examples/uv/report.json "$REPORT"
+          python examples/uv/check_enriched.py examples/uv/bom.json "$ENRICHED"
+      - name: Stage the pinned MkDocs dependency graph
+        run: |
+          python -m pip download --only-binary=:all: --platform manylinux2014_x86_64 --python-version 3.12 --implementation cp --abi cp312 --require-hashes --no-deps -r examples/mkdocs/wheels.txt -d mkdocs-wheels
+      - id: mkdocs
+        uses: ./
+        with:
+          sbom: examples/mkdocs/bom.json
+          wheelhouse: mkdocs-wheels
+          enrich: 'true'
+      - run: python examples/mkdocs/check.py "$ENRICHED"
+        env:
+          ENRICHED: ${{ steps.mkdocs.outputs.enriched-path }}
       - name: Simulate an incomplete wheelhouse
         run: mkdir incomplete
       - id: incomplete
@@ -57,12 +84,15 @@ jobs:
         with:
           sbom: examples/uv/bom.json
           wheelhouse: incomplete
+          enrich: 'true'
       - name: Verify that a failed audit still returns JSON
         env:
           REPORT: ${{ steps.incomplete.outputs.report-path }}
           RESULT: ${{ steps.incomplete.outcome }}
+          ENRICHED: ${{ steps.incomplete.outputs.enriched-path }}
         run: |
           test "$RESULT" = failure
+          test -z "$ENRICHED"
           python -c 'import json,sys; assert [c["status"] for c in json.load(open(sys.argv[1]))["components"]] == ["missing-wheel"] * 3' "$REPORT"
   build:
     runs-on: ubuntu-24.04
@@ -86,7 +116,7 @@ jobs:
           retention-days: 7
   release:
     needs: [test, uv-export, build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'DeboshCode/wheel-license-audit' && github.event.head_commit.message == 'Release v0.6.1'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'DeboshCode/wheel-license-audit' && github.event.head_commit.message == 'Release v0.7.0'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -99,7 +129,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS
-          gh release create v0.6.1 wheel_license_audit-0.6.1-py3-none-any.whl SHA256SUMS \
+          gh release create v0.7.0 wheel_license_audit-0.7.0-py3-none-any.whl SHA256SUMS \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Wheel License Audit 0.6.1" \
-            --notes "Verify hashes from cyclonedx-py requirements exports that use implicit PyPI distribution references. The Action checks SHA-256 by default and exposes a JSON report. See the [workflow example](https://github.com/DeboshCode/wheel-license-audit/blob/$GITHUB_SHA/docs/action.md). Pin the Action to $GITHUB_SHA for reproducible builds."
+            --title "Wheel License Audit 0.7.0" \
+            --notes "The GitHub Action can now emit both an audit report and an enriched CycloneDX document with the optional enrich input. The Action checks SHA-256 by default and exposes a JSON report. See the [workflow example](https://github.com/DeboshCode/wheel-license-audit/blob/$GITHUB_SHA/docs/action.md). Pin the Action to $GITHUB_SHA for reproducible builds."

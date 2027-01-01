@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+
+- Add opt-in CycloneDX enrichment to the GitHub Action. The default audit still needs only the Python standard library.
+- Verify that the Action returns both outputs on success and withholds the enriched document if verification fails.
+
 ## 0.6.1
 
 - Recognize SHA-256 values on implicit PyPI distribution references in cyclonedx-py requirements exports.

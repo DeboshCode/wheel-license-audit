@@ -40,6 +40,32 @@ Replace `REPLACE_WITH_COMMIT_SHA` with a full commit SHA that includes the actio
 
 `report-path` points to a file in `RUNNER_TEMP` for later steps in the same job. Strict verification gaps fail the step and preserve the JSON report. Input or setup errors appear in the step log and may leave an empty report file. Use `always()` or `!cancelled()` on a subsequent step if it needs the output after failure.
 
+## Return a separate enriched SBOM
+
+With version 0.7.0 or later, set `enrich` to `'true'` to get an additional `enriched-path` output. Install `packaging>=24.2` in the runner's active Python environment before invoking the Action. The Action runs Python in isolated mode, which excludes packages installed only in the user site directory. It does not install dependencies or download wheels.
+
+The following steps assume a Linux runner with Python and the two inputs already staged. For a reproducible build replace the release tag with its full commit SHA.
+
+```yaml
+- run: python3 -m pip install packaging==26.3
+- uses: DeboshCode/wheel-license-audit@v0.7.0
+  id: licenses
+  with:
+    sbom: build/bom.json
+    wheelhouse: build/wheelhouse
+    enrich: 'true'
+- name: Save audit and enriched SBOM
+  uses: actions/upload-artifact@v4
+  with:
+    name: wheel-licenses
+    if-no-files-found: error
+    path: |
+      ${{ steps.licenses.outputs.report-path }}
+      ${{ steps.licenses.outputs.enriched-path }}
+```
+
+Enrichment requires strict verification. The Action rejects `require-sha256: 'false'` with enrichment enabled. The report and the enriched document are generated in separate passes. Keep the input paths unchanged throughout the step. The Action publishes the enriched path only after the second pass succeeds. A missing digest or wheel fails the step and leaves a diagnostic report. Check that the SBOM can be shared with everyone who has artifact access before uploading it.
+
 ## What the action checks
 
 The strict mode ties matching wheel bytes to SHA-256 assertions in the supplied SBOM. Its results depend on that SBOM and the wheelhouse. Use artifacts you control, and keep both inputs available for the duration of the step. License results describe wheel metadata. Treat policy decisions, license obligations, and the provenance of the SBOM as separate checks.
