@@ -40,6 +40,21 @@ Replace `REPLACE_WITH_COMMIT_SHA` with a full commit SHA that includes the actio
 
 `report-path` points to a file in `RUNNER_TEMP` for later steps in the same job. Strict verification gaps fail the step and preserve the JSON report. Input or setup errors appear in the step log and may leave an empty report file. Use `always()` or `!cancelled()` on a subsequent step if it needs the output after failure.
 
+## Scan a folder without an SBOM
+
+If your workflow already builds wheels in `dist/`, add this step to see the license summary in the job log. Use a full release commit SHA in place of the tag for a fixed build.
+
+```yaml
+- uses: DeboshCode/wheel-license-audit@v0.8.0
+  id: inventory
+  with:
+    wheelhouse: dist
+    scan: 'true'
+    require-sha256: 'false'
+```
+
+This mode records a digest for every file but has no trusted inventory to compare against. It fails on an empty folder and rejects an SBOM path, enrichment or enabled hash verification. The JSON report is available at `${{ steps.inventory.outputs.report-path }}`. Only enable summary logging when it is appropriate to expose package names and license metadata in the job log.
+
 ## Return a separate enriched SBOM
 
 With version 0.7.0 or later, set `enrich` to `'true'` to get an additional `enriched-path` output. Install `packaging>=24.2` in the runner's active Python environment before invoking the Action. The Action runs Python in isolated mode, which excludes packages installed only in the user site directory. It does not install dependencies or download wheels.

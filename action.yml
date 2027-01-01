@@ -1,9 +1,13 @@
 name: Wheel License Audit
-description: Report license declarations from local wheels listed in a CycloneDX SBOM.
+description: Scan local Python wheels or verify them against a CycloneDX SBOM.
 inputs:
+  scan:
+    description: Inventory wheels without an SBOM. Requires require-sha256 and enrich to be false.
+    required: false
+    default: 'false'
   sbom:
-    description: Path to the CycloneDX JSON SBOM, relative to the workspace or absolute.
-    required: true
+    description: Path to the CycloneDX JSON SBOM. Required unless scan is true.
+    required: false
   wheelhouse:
     description: Path to the local directory of wheel files, relative to the workspace or absolute.
     required: true
@@ -38,6 +42,7 @@ runs:
       shell: bash
       env:
         WHEEL_AUDIT_SCRIPT_DIR: ${{ github.action_path }}
+        WHEEL_AUDIT_SCAN: ${{ inputs.scan }}
         WHEEL_AUDIT_SBOM: ${{ inputs.sbom }}
         WHEEL_AUDIT_WHEELHOUSE: ${{ inputs.wheelhouse }}
         WHEEL_AUDIT_REQUIRE_SHA256: ${{ inputs.require-sha256 }}
@@ -45,6 +50,18 @@ runs:
         WHEEL_AUDIT_REPORT: ${{ steps.report.outputs.path }}
       run: |
         flags=()
+        case "$WHEEL_AUDIT_SCAN" in
+          true)
+            if [[ -n "$WHEEL_AUDIT_SBOM" || "$WHEEL_AUDIT_REQUIRE_SHA256" != false || "$WHEEL_AUDIT_ENRICH" != false ]]; then
+              echo 'scan requires no sbom, require-sha256=false and enrich=false' >&2
+              exit 2
+            fi
+            python3 -I "$WHEEL_AUDIT_SCRIPT_DIR/wheel_license_audit.py" --summary \
+              --scan="$WHEEL_AUDIT_WHEELHOUSE" > "$WHEEL_AUDIT_REPORT"
+            exit 0 ;;
+          false) [[ -n "$WHEEL_AUDIT_SBOM" ]] || { echo 'sbom is required unless scan=true' >&2; exit 2; } ;;
+          *) echo 'scan must be true or false' >&2; exit 2 ;;
+        esac
         case "$WHEEL_AUDIT_ENRICH" in
           false) ;;
           true) [[ "$WHEEL_AUDIT_REQUIRE_SHA256" == true ]] || {

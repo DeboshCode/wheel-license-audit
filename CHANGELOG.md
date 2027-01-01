@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- Add standalone wheel inventory mode and a human-readable summary while retaining JSON on stdout.
+- Support explicit scan mode in the Action without changing verification defaults.
+- Ship a standalone Python script and checksum alongside the wheel.
+
 ## 0.7.0
 
 - Add opt-in CycloneDX enrichment to the GitHub Action. The default audit still needs only the Python standard library.

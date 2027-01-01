@@ -41,6 +41,33 @@ jobs:
           python examples/uv/check_enriched.py examples/uv/bom.json enriched.json
           wheel-license-audit --enrich examples/requirements/bom.json wheels > requirements-enriched.json
           python examples/uv/check_enriched.py examples/requirements/bom.json requirements-enriched.json
+      - id: scan
+        uses: ./
+        with:
+          scan: 'true'
+          require-sha256: 'false'
+          wheelhouse: wheels
+      - name: Compare standalone scan with verified sample
+        env:
+          REPORT: ${{ steps.scan.outputs.report-path }}
+        run: |
+          python - <<'PYCODE'
+          import json, os
+          def artifacts(path):
+              with open(path) as f:
+                  return {c["purl"]: c["artifacts"] for c in json.load(f)["components"]}
+          assert artifacts(os.environ["REPORT"]) == artifacts("examples/uv/report.json")
+          PYCODE
+      - id: invalid-scan
+        continue-on-error: true
+        uses: ./
+        with:
+          scan: 'true'
+          wheelhouse: wheels
+      - name: Require explicit opt-out from matching SBOM hashes
+        env:
+          OUTCOME: ${{ steps.invalid-scan.outcome }}
+        run: test "$OUTCOME" = failure
       - id: audit
         uses: ./
         with:
@@ -108,7 +135,9 @@ jobs:
           cd dist
           python -m pip install --no-index --no-deps ./*.whl
           test "$(wheel-license-audit --version)" = "$(python ../wheel_license_audit.py --version)"
-          sha256sum *.whl > SHA256SUMS
+          cp ../wheel_license_audit.py .
+          test "$(python -I -S wheel_license_audit.py --version)" = "$(wheel-license-audit --version)"
+          sha256sum *.whl wheel_license_audit.py > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: distribution
@@ -116,7 +145,7 @@ jobs:
           retention-days: 7
   release:
     needs: [test, uv-export, build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'DeboshCode/wheel-license-audit' && github.event.head_commit.message == 'Release v0.7.0'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'DeboshCode/wheel-license-audit' && github.event.head_commit.message == 'Release v0.8.0'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -129,7 +158,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS
-          gh release create v0.7.0 wheel_license_audit-0.7.0-py3-none-any.whl SHA256SUMS \
+          gh release create v0.8.0 wheel_license_audit-0.8.0-py3-none-any.whl wheel_license_audit.py SHA256SUMS \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Wheel License Audit 0.7.0" \
-            --notes "The GitHub Action can now emit both an audit report and an enriched CycloneDX document with the optional enrich input. The Action checks SHA-256 by default and exposes a JSON report. See the [workflow example](https://github.com/DeboshCode/wheel-license-audit/blob/$GITHUB_SHA/docs/action.md). Pin the Action to $GITHUB_SHA for reproducible builds."
+            --title "Wheel License Audit 0.8.0" \
+            --notes "Scan wheels without an SBOM. Download wheel_license_audit.py and SHA256SUMS, verify the script, then run python3 wheel_license_audit.py --scan ./wheels --summary > report.json. No installation needed. See the [Action example](https://github.com/DeboshCode/wheel-license-audit/blob/$GITHUB_SHA/docs/action.md). Pin the Action to $GITHUB_SHA."

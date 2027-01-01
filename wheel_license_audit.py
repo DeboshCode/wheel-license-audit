@@ -1,19 +1,19 @@
-"""Report license declarations in local wheels matched to a CycloneDX SBOM."""
+"""Report license declarations in local wheels, with or without a CycloneDX SBOM."""
 
 import argparse
 import hashlib
 import json
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from zipfile import BadZipFile, ZipFile
 
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 MAX_METADATA_BYTES = 2 * 1024 * 1024
 MAX_LEGACY_LICENSE_CHARS = 256
 PYPI_PURL = re.compile(r"pkg:pypi/([^/@?#]+)@([^/?#]+)(?:\?[^#]*)?$")
@@ -115,6 +115,67 @@ def pypi_purl_match(purl):
     return PYPI_PURL.fullmatch(purl) if isinstance(purl, str) else None
 
 
+def index_wheels(wheelhouse, *, include_sha256):
+    wheels = defaultdict(list)
+    for path in sorted(wheelhouse.glob("*.whl")):
+        key, record = wheel_metadata(path, include_sha256=include_sha256)
+        wheels[key].append(record)
+    return wheels
+
+
+def license_status(artifacts):
+    expressions = {artifact["license_expression"] for artifact in artifacts}
+    if not expressions - {None}:
+        return "undeclared"
+    if len(expressions - {None}) > 1:
+        return "conflicting"
+    if None in expressions:
+        return "partial"
+    return "declared"
+
+
+def scan(wheelhouse):
+    wheels = index_wheels(wheelhouse, include_sha256=True)
+    return {"components": [
+        {
+            "purl": f"pkg:pypi/{quote(name, safe='')}@{quote(version, safe='')}",
+            "bom_ref": None,
+            "purl_source": "local-wheel-metadata",
+            "status": license_status(artifacts),
+            "artifacts": artifacts,
+        }
+        for (name, version), artifacts in sorted(wheels.items())
+    ]}
+
+
+def summary_value(value):
+    # Keep metadata on one terminal line and escape runner command markers.
+    return json.dumps(value).replace("::", r"\u003a\u003a").replace("##[", r"##\u005b")
+
+
+def print_summary(report):
+    rows = report["components"]
+    counts = Counter(row["status"] for row in rows)
+    breakdown = ", ".join(f"{status}={count}" for status, count in sorted(counts.items()))
+    print(f"Wheel license summary: {len(rows)} package entries" + (f" ({breakdown})" if breakdown else ""),
+          file=sys.stderr)
+    for row in rows:
+        declarations = set()
+        for artifact in row["artifacts"]:
+            expression = artifact["license_expression"]
+            if expression:
+                declarations.add(summary_value(expression))
+                continue
+            declarations.add("missing License-Expression")
+            if "legacy_license" in artifact:
+                declarations.add("legacy License: " + summary_value(artifact["legacy_license"]))
+            for classifier in artifact.get("license_classifiers", []):
+                declarations.add("classifier: " + summary_value(classifier))
+        details = "; ".join(sorted(declarations))
+        package = summary_value(row["purl"])[1:-1]
+        print(f"  {package} [{row['status']}]" + (f" {details}" if details else ""), file=sys.stderr)
+
+
 def audit(bom, wheelhouse, *, require_sha256=False):
     if not isinstance(bom, dict) or bom.get("bomFormat") != "CycloneDX":
         raise ValueError("expected a CycloneDX JSON SBOM")
@@ -122,10 +183,7 @@ def audit(bom, wheelhouse, *, require_sha256=False):
     if not isinstance(components, list) or any(not isinstance(item, dict) for item in components):
         raise ValueError("expected components to be a list of objects")
 
-    wheels = defaultdict(list)
-    for path in sorted(wheelhouse.glob("*.whl")):
-        key, record = wheel_metadata(path, include_sha256=require_sha256)
-        wheels[key].append(record)
+    wheels = index_wheels(wheelhouse, include_sha256=require_sha256)
 
     results = []
     for component in components:
@@ -145,20 +203,10 @@ def audit(bom, wheelhouse, *, require_sha256=False):
                     status = "missing-sha256"
                 elif not artifacts:
                     status = "sha256-mismatch"
-        expressions = {artifact["license_expression"] for artifact in artifacts}
-        if status is None:
-            if not expressions - {None}:
-                status = "undeclared"
-            elif len(expressions - {None}) > 1:
-                status = "conflicting"
-            elif None in expressions:
-                status = "partial"
-            else:
-                status = "declared"
         results.append({
             "purl": purl,
             "bom_ref": component.get("bom-ref"),
-            "status": status,
+            "status": status or license_status(artifacts),
             "artifacts": artifacts,
         })
     return {"components": results}
@@ -223,18 +271,39 @@ def main(argv=None):
         "--enrich", action="store_true",
         help="emit CycloneDX 1.5 or 1.6 JSON with validated wheel license expressions (requires strict SHA-256)",
     )
-    parser.add_argument("sbom", type=Path, help="CycloneDX JSON SBOM")
-    parser.add_argument("wheelhouse", type=Path, help="directory with local .whl files")
+    parser.add_argument("--scan", type=Path, metavar="WHEELHOUSE", help="audit a local wheel directory without an SBOM")
+    parser.add_argument("--summary", action="store_true", help="print a readable report to stderr")
+    parser.add_argument("sbom", type=Path, nargs="?", help="CycloneDX JSON SBOM")
+    parser.add_argument("wheelhouse", type=Path, nargs="?", help="directory with local .whl files")
     args = parser.parse_args(argv)
+    if args.scan is not None:
+        if args.sbom is not None or args.wheelhouse is not None or args.require_sha256 or args.enrich:
+            parser.error("--scan cannot be combined with SBOM arguments, --require-sha256, or --enrich")
+        wheelhouse = args.scan
+    elif args.sbom is None or args.wheelhouse is None:
+        parser.error("provide both an SBOM and a wheelhouse, or use --scan WHEELHOUSE")
+    else:
+        wheelhouse = args.wheelhouse
+    if args.summary and args.enrich:
+        parser.error("--summary cannot be combined with --enrich")
     strict = args.require_sha256 or args.enrich
     try:
-        if not args.wheelhouse.is_dir():
-            raise ValueError(f"wheelhouse is not a directory: {args.wheelhouse}")
+        if not wheelhouse.is_dir():
+            raise ValueError(f"wheelhouse is not a directory: {wheelhouse}")
+        if args.scan is not None:
+            report = scan(wheelhouse)
+            if args.summary:
+                print_summary(report)
+            print(json.dumps(report, indent=2))
+            if not report["components"]:
+                print("wheel-license-audit: no .whl files to scan", file=sys.stderr)
+                return 1
+            return 0
         with args.sbom.open(encoding="utf-8") as source:
             bom = json.load(source)
         if args.enrich:
             check_enrichment_input(bom)
-        report = audit(bom, args.wheelhouse, require_sha256=strict)
+        report = audit(bom, wheelhouse, require_sha256=strict)
         if args.enrich:
             if not report["components"]:
                 print("wheel-license-audit: no versioned PyPI components to verify", file=sys.stderr)
@@ -248,6 +317,8 @@ def main(argv=None):
     except (OSError, ValueError, BadZipFile, RuntimeError) as error:
         print(f"wheel-license-audit: {error}", file=sys.stderr)
         return 2
+    if args.summary:
+        print_summary(report)
     print(json.dumps(report, indent=2))
     if args.require_sha256 and not args.enrich:
         if not report["components"]:

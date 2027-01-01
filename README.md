@@ -1,6 +1,20 @@
 # Wheel License Audit
 
-Check Python wheel licenses offline, or fill missing license expressions in a CycloneDX JSON export from uv. The audit needs only Python. The optional writer uses `packaging` to validate and normalize SPDX expressions.
+Read license declarations from Python wheels without installing them. Scan a folder on its own or match it against a CycloneDX inventory. The optional writer fills missing SPDX expressions in a separate SBOM.
+
+## Try it without an SBOM
+
+[Download the standalone Python script](https://github.com/DeboshCode/wheel-license-audit/releases/download/v0.8.0/wheel_license_audit.py) and compare its SHA-256 with the [release checksums](https://github.com/DeboshCode/wheel-license-audit/releases/download/v0.8.0/SHA256SUMS). Use Python 3.9 or newer. No clone or package installation is required.
+
+```sh
+python3 wheel_license_audit.py --scan ./wheels --summary > report.json
+```
+
+If you have no wheels yet, run `python3 -m pip download --only-binary=:all: --no-deps -d wheels idna==3.11 certifi==2025.11.12` first. The summary shows a BSD-3-Clause expression for idna and a legacy field for certifi. The JSON report includes each file's SHA-256.
+
+Scan mode groups top-level wheel files by normalized metadata name and exact version. Its `pkg:pypi` identifiers are derived from local metadata (including private builds) and do not establish origin or public availability. It records hashes without verifying them against an external source. Empty folders return exit 1. The optional summary goes to stderr and can also accompany a regular SBOM audit. Use strict mode below to verify files against an inventory.
+
+[Scan in GitHub Actions](docs/action.md#scan-a-folder-without-an-sbom) · [Interactive example](https://wheel-license-audit.fastglove1024.chatgpt.site) · [Report a compatibility issue](https://github.com/DeboshCode/wheel-license-audit/issues/new?template=exporter.yml)
 
 **[Reproducible study of 100 top-ranked PyPI projects](study/ranked/README.md)** · A CycloneDX 1.6 requirements export contained no license expressions. Checking one pinned wheel per project added 64 expressions and left 36 entries unchanged. [Inspect each result](study/ranked/RESULTS.md) or [run the comparison](.github/workflows/coverage-study.yml).
 
@@ -25,7 +39,7 @@ The writer accepts unsigned CycloneDX 1.5 and 1.6 JSON. It requires successful S
 
 Across the [original](study/RESULTS.md) and [follow-up](study/current/README.md) samples, the writer filled 23 of 57 and 24 of 29 entries respectively. Both outputs passed CycloneDX 1.5 schema validation. These are sample results, not estimates of PyPI coverage.
 
-## Quick start
+## Verify a sample inventory
 
 [GitHub Actions workflow](docs/action.md) · [Download the wheel and checksums](https://github.com/DeboshCode/wheel-license-audit/releases/latest) · [Try a real example](examples/uv/README.md)
 
